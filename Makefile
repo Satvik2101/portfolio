@@ -9,11 +9,13 @@ HELPERS_DIR = ./helpers
 .PHONY: all
 all: build-full
 
+TSC = ./node_modules/.bin/tsc
+
 # TypeScript compilation
 .PHONY: typescript
 typescript:
 	@echo "Compiling TypeScript..."
-	tsc --project $(TS_CONFIG)
+	$(TSC) --project $(TS_CONFIG)
 
 # Build without TypeScript compilation
 .PHONY: gen
@@ -33,7 +35,7 @@ build-full: typescript build
 .PHONY: watch
 watch:
 	@echo "Starting TypeScript watch mode..."
-	tsc --project $(TS_CONFIG) --watch --onSuccess "make build"
+	$(TSC) --project $(TS_CONFIG) --watch --onSuccess "make build"
 
 # Development mode (build with TypeScript and watch)
 .PHONY: dev
