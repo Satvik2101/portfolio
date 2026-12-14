@@ -2,6 +2,7 @@
 :root {
     --background-color: #fff;
     --text-color: #333;
+    --strong-color: #111;
     --h1-color: #000;
     --h2-color: #464646;
     --link-color: #405fdb;
@@ -10,15 +11,16 @@
     --mode-toggle-border-color: #ccc;
     --mode-toggle-background-color: white;
     --mode-toggle-hover-background-color: #f5f5f5;
-    --motd-color: #979797;
+    --motd-color: #6e6e6e;
     --cli-exp-dates: #667;
-    --workexp-button-text-color: #888;
+    --workexp-button-text-color: #6e6e6e;
 }
 
 /* Dark Mode */
 body.dark-mode {
     --background-color: #202025;
     --text-color: #eee;
+    --strong-color: #fff;
     --h1-color: #ffffff;
     --h2-color: #eaedf1;
     --link-color: #b6d9ff;
@@ -36,24 +38,30 @@ body.dark-mode {
     transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
+/* === Base === */
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: "Courier New", monospace;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: auto;
+    padding: 2rem 1rem 1rem;
+}
+
 a {
     position: relative;
     text-decoration: none;
     color: var(--link-color);
 }
 
-
-body {
-    background: var(--background-color);
-    color: var(--text-color);
-    font-family: 'Courier New', monospace;
-    margin: 0;
-    line-height: 1.6;
-    max-width: 700px;
-    margin: auto;
-    padding: 1rem;
+a:hover {
+    color: var(--link-hover-color);
 }
 
+a h2 {
+    color: unset;
+}
 
 h1,
 h2 {
@@ -66,8 +74,13 @@ h1 {
 
 h2 {
     color: var(--h2-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
 }
 
+section {
+    margin-top: 2rem;
+}
 
 ul {
     list-style-type: none;
@@ -76,6 +89,10 @@ ul {
 
 li {
     margin-bottom: 1rem;
+}
+
+strong {
+    color: var(--strong-color);
 }
 
 .cursor {
@@ -90,12 +107,7 @@ li {
     }
 }
 
-a:hover {
-    color: var(--link-hover-color);
-}
-
-/* CLI-style formatting */
-
+/* === CLI-style formatting === */
 .cli-block p {
     margin: 0 0 1rem 0;
 }
@@ -108,49 +120,25 @@ a:hover {
     font-weight: bold;
 }
 
-section {
-    margin-top: 2rem;
-}
-
-h2 {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
 .cli-row {
     display: flex;
     gap: 1ch;
     margin-bottom: 0.5rem;
 }
 
-
-
-.cli-project {
-    margin-bottom: 1.5rem;
-}
-
-.cli-name {
-    font-weight: bold;
-    color: var(--h1-color);
-}
-
-.cli-desc {
-    margin-left: 1ch;
-}
-
 .cli-meta {
-    margin-left: 1ch;
     color: var(--cli-label-color);
     font-style: italic;
     font-size: 0.9rem;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.5rem;
 }
 
-.cli-link {
-    margin-left: 1ch;
+/* Empty tech-stack lines shouldn't leave a gap */
+.cli-meta:empty {
+    display: none;
 }
 
-/* Hide plain-mode by default */
+/* === Mode switching === */
 .plain-mode {
     display: inline;
 }
@@ -167,28 +155,28 @@ body.cli .cli-mode {
     display: inline;
 }
 
-/* Button styling */
+body.cli h1 {
+    display: none;
+}
+
+/* === Toggle buttons === */
 header {
     text-align: right;
     padding: 0 2rem;
 }
 
 .toggle-button {
-    font-family: monospace;
-    background: none;
+    font-family: inherit;
     border: 1px solid var(--mode-toggle-border-color);
     padding: 0.3rem 0.6rem;
     cursor: pointer;
     font-size: 0.9rem;
-
     z-index: 1000;
     background-color: var(--mode-toggle-background-color);
     color: var(--h1-color);
 }
 
-
 #modeToggle {
-
     position: fixed;
     top: 2rem;
     right: 2rem;
@@ -209,11 +197,27 @@ header {
     background-color: var(--mode-toggle-hover-background-color);
 }
 
-a h2 {
-    color: unset;
-
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
 }
 
+/* On narrow screens, fixed buttons overlap the content: put them in the flow */
+@media (max-width: 900px) {
+    header {
+        display: flex;
+        justify-content: space-between;
+        padding: 0;
+    }
+
+    #modeToggle,
+    #themeToggle {
+        position: static;
+    }
+}
+
+/* === MOTD / intro === */
 .motd {
     color: var(--motd-color);
 }
@@ -231,37 +235,32 @@ body.cli .motd.plain-mode {
     font-style: italic;
     border-left: 4px solid var(--mode-toggle-border-color);
     padding-left: 1rem;
-
 }
 
 .profile_link_button {
     padding: 0.2rem;
     font-weight: bold;
-
 }
 
 .terminal-intro {
     color: var(--motd-color);
 }
 
-body {
-    padding-top: 2rem;
-}
-
-body.cli h1 {
-    display: none;
-}
-
-
-
+/* === Projects === */
 .cli-project {
-    margin-bottom: 1.5rem;
-    line-height: 1.4;
+    margin-bottom: 2rem;
+    line-height: 1.5;
 }
 
-.cli-desc {
-    margin-left: 1ch;
-    color: var(--cli-label-color);
+.cli-name {
+    font-weight: bold;
+    color: var(--h1-color);
+}
+
+/* Links sit on one row instead of one per line */
+.cli-link {
+    display: inline-block;
+    margin: 0.4rem 1.5ch 0 0;
 }
 
 .cli-link a:hover {
@@ -276,19 +275,21 @@ body.cli h1 {
 
 .cli-exp-header {
     font-weight: bold;
-    color: var(--text-color);
+    color: var(--h1-color);
 }
 
 .cli-exp-dates {
-    margin-left: 1ch;
     font-size: 0.9rem;
     color: var(--cli-exp-dates);
+    margin-bottom: 0.5rem;
 }
 
-
+/* Hanging indent: wrapped lines align with the text, not the "- " */
 .cli-exp-point {
-    margin-left: 3ch;
-    padding-left: 1ch;
+    margin-left: 2ch;
+    padding-left: 2ch;
+    text-indent: -2ch;
+    margin-bottom: 0.45rem;
     color: var(--text-color);
 }
 
@@ -302,14 +303,13 @@ body.cli h1 {
 }
 
 .workexp-show-all-button {
-    font-family: monospace;
-    background: none;
+    font-family: inherit;
     border: none;
     padding: 0.5rem 1rem;
     cursor: pointer;
     font-size: 0.9rem;
-    background-color: none;
-    color: var(--motd-color);
+    background-color: transparent;
+    color: var(--workexp-button-text-color);
 }
 
 .workexp-show-all-button:hover {
