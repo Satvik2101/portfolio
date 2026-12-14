@@ -47,26 +47,20 @@
             "company": "Salesforce",
             "shortName": "Salesforce",
             "location": "Hyderabad",
-            "role": "Associate Member of Technical Staff -> Member of Technical Staff (Aug 2025)",
-            "start": "June 2024",
+            "role": "Member of Technical Staff (promoted from Associate MTS, Aug 2025)",
+            "start": "Jun 2024",
             "end": "Present",
             "points": [
-                "Developed and engineered infrastructure, services, and applications for Salesforce Workspaces — zero-setup cloud dev environments.",
-                "Drove migration from EC2 instances to K8s-based pods and Spring-based Control Plane to K8s-based controllers",
-                "Designed K8s CRDs and wrote custom reconcilers and controllers for them, using Kubebuilder.",
-                "Standardized provisioning of dataplane resources using Terraform, reducing human error.",
-                "Created dev container features for metrics reporting, periodic maintenance via S6, for better customer experience.",
-                "Reduced Workspace provisioning time from ~18 minutes to 10 minutes (44% improvement)",
-                "Enabled Cursor for 2200 developers, via secure SSH access to Workspaces via opkssh.",
-                "Removed tech debt, pruned dead code, refactored legacy code."
+                "Built **Workspaces for Teams**, service-account Workspaces authenticated via AWS STS signed requests, with no certificates or tokens to manage. Onboarded ~5 teams; one provisioned **15,000+ Workspaces in 30 days**, turning manual eval benchmarks that took **weeks into hours** of fully automated runs.",
+                "Designed **keyless SSH** authentication for service-account Workspaces by embedding signed AWS STS requests in SSH certificate extensions and verifying them on the Workspace, eliminating SSH key management for teams.",
+                "Co-built **disk monitoring and automated cleanup** with a Console usage view, cutting disk-related support requests from **13% to under 1.5%**; its OpenTelemetry data also helped trace a build-cache regression.",
+                "Revived **sfworkctl**, a CLI slated for decommissioning: added 5 subcommands, fixed 10 broken by control plane API changes, and shipped it as a **Claude plugin**, reaching **2,000 MAU** in its first month.",
+                "Built a **Claude session monitor** spanning a devcontainer feature, s6-backed API and Console UI, giving real-time visibility into session state. Reached **1,500 MAU** in its first month.",
+                "Cut Workspace provisioning time by **44%** (~18 to 10 min) and enabled Cursor for **2,200 developers** via secure SSH (opkssh).",
+                "Standardized dataplane provisioning with Terraform and got staging working end to end, ending testing in production; it has caught **3 changes that would have caused incidents**.",
+                "Scoped and architected an intern-led Workspace health monitor and LLM-powered Slack bot, which led to the **sfw-doctor** self-healing initiative and the plan to make **Slack the primary entry point** for Workspaces."
             ],
-            "techstack": [
-                "AWS",
-                "Kubernetes",
-                "Terraform",
-                "IaC",
-                "AI"
-            ],
+            "techstack": [],
             "hue-degree": 15
         },
         {
@@ -75,17 +69,12 @@
             "location": "Hyderabad",
             "role": "Software Engineer Intern",
             "start": "May 2023",
-            "end": "July 2023",
+            "end": "Jul 2023",
             "points": [
-                "Designed and developed a notification system for cloud-based development Workspaces.",
-                "Enabled terminal-triggered alerts using Go CLI, Spring Boot and Slack SDK",
-                "Prototyped reliable scheduling with Temporal workflows."
+                "Built **terminal-triggered Slack alerts** for cloud dev Workspaces with a Go CLI, Spring Boot service and Slack SDK.",
+                "Prototyped reliable job scheduling with **Temporal** workflows."
             ],
-            "techstack": [
-                "Spring Boot",
-                "Golang",
-                "Temporal"
-            ],
+            "techstack": [],
             "hue-degree": 15
         },
         {
@@ -135,19 +124,75 @@
             "shortName": "CRIS",
             "location": "Delhi",
             "role": "Flutter Developer Intern",
-            "techstack": [
-                "Flutter"
-            ],
+            "techstack": [],
             "start": "Aug 2021",
             "end": "Oct 2021",
             "points": [
-                "Kicked off design revamp adopted app-wide. Architected bilingual (Eng/Hindi) support with future-proof i18n.",
-                "Upgraded Flutter → 40% faster builds, 30% faster launch."
+                "Led a design revamp adopted app-wide and built **English/Hindi support** on an extensible i18n layer.",
+                "Upgraded Flutter, making builds **40% faster** and launch **30% faster**."
             ],
             "hue-degree": 40
         }
     ],
     "projects": [
+        {
+            "name": "Lucid Static Site Engine & Personal Website",
+            "techstack": [
+                "TypeScript",
+                "AWS S3",
+                "CloudFront",
+                "GitHub Actions",
+                "OIDC"
+            ],
+            "links": [
+                {
+                    "name": "Website",
+                    "url": "https://www.satvikgupta.com"
+                },
+                {
+                    "name": "GitHub",
+                    "url": "https://github.com/Satvik2101/Portfolio"
+                },
+                {
+                    "name": "Lucid",
+                    "url": "https://github.com/Satvik2101/Lucid"
+                }
+            ],
+            "points": [
+                "Built the site with **Lucid**, my own TypeScript templating engine; static pages served from S3 via CloudFront.",
+                "Wrote an **incremental deploy pipeline** that diffs a hashed file manifest against the live one in S3, uploading or deleting only changed files and invalidating only the affected CloudFront paths.",
+                "Implemented GitHub Actions deployments with **AWS OIDC authentication** (no stored credentials) and isolated staging and production environments."
+            ]
+        },
+        {
+            "name": "TEDxDTU",
+            "product": "Website & App",
+            "role": "Head of Tech Team",
+            "techstack": [
+                "Next.js",
+                "Flutter",
+                "Node.js",
+                "MongoDB",
+                "Firebase",
+                "AWS",
+                "GCP"
+            ],
+            "start": "Dec 2021",
+            "end": "Present",
+            "links": [
+                {
+                    "name": "GitHub",
+                    "url": "https://github.com/TEDxDTU"
+                }
+            ],
+            "points": [
+                "Led **four developers** across website and mobile teams, launching the TEDxDTU Next.js site and Flutter app: **8,000+ users in 20 days**, with two-thirds of tickets sold online.",
+                "Designed the backend architecture (MongoDB schemas, Firebase Authentication, core REST APIs) and built a Flutter **ticket-scanning and check-in app** for event staff.",
+                "Ran production infrastructure, migrating from AWS EC2 to GCP as traffic grew, then moving the website to **Vercel serverless** to cut costs."
+            ],
+            "image": "./images/projects/tedx.png",
+            "image_alt": "Screenshot of TEDxDTU's App and Website"
+        },
         {
             "name": "DTU-DCE Fraternity Forum",
             "product": "Flutter App",
@@ -173,64 +218,6 @@
             ],
             "image": "./images/projects/dtu_dce_frat.png",
             "image_alt": "Screenshot of the Forum's App"
-        },
-        {
-            "name": "Personal Website & Infra",
-            "techstack": [
-                "AWS",
-                "S3",
-                "Cloudfront",
-                "Github Actions",
-                "Typescript"
-            ],
-            "links": [
-                {
-                    "name": "Website",
-                    "url": "https://www.satvikgupta.com"
-                },
-                {
-                    "name": "Github",
-                    "url": "https://github.com/Satvik2101/Portfolio"
-                },
-                {
-                    "name": "Lucid",
-                    "url": "https://github.com/Satvik2101/Lucid"
-                }
-            ],
-            "points": [
-                "Built a personal website using my own templating engine (Lucid).",
-                "Hosted the website on AWS S3, served via Cloudfront. Cloudflare handles DNS and ACM handles certificates.",
-                "Used Github Actions to deploy the website automatically on push to main branch.",
-                "Setup isolated staging and production environments, and CI/CD pipelines for both."
-            ]
-        },
-        {
-            "name": "TEDxDTU",
-            "product": "Website & App",
-            "role": "Head of Tech Team",
-            "techstack": [
-                "Flutter",
-                "Firebase Auth",
-                "Firestore",
-                "MongoDB",
-                "Mongoose",
-                "AWS",
-                "GCP"
-            ],
-            "start": "Dec 2021",
-            "end": "Present",
-            "links": [
-                {
-                    "name": "Github",
-                    "url": "https://github.com/TEDxDTU"
-                }
-            ],
-            "points": [
-                "Designed and deployed backend infra: EC2, then moved to GCP. Used NGINX as a reverse proxy + Node.js backend, certbot + Let's Encrypt for SSL, moved to Vercel for serverless to reduce costs.",
-                "Developed and launched a cross-platform app (Flutter) + site (Next.js). 8k users in 20 days, 2/3rds of tickets sold online."
-            ],
-            "image": "./images/projects/tedx.png",
-            "image_alt": "Screenshot of TEDxDTU's App and Website"
         }
     ],
     "achievements": [

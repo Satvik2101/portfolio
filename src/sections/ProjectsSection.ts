@@ -3,6 +3,7 @@ import EnhancedDiv from "@satvik2101/lucid/utils/EnhancedDiv";
 import Project from "../models/Project";
 import SimpleAnchor from "@satvik2101/lucid/utils/SimpleAnchor";
 import { AdaptiveHeading } from "../components/AdaptiveHeading";
+import MarkdownText from "../components/MarkdownText";
 
 class ProjectEntry extends EnhancedDiv {
     constructor(project: Project) {
@@ -12,7 +13,7 @@ class ProjectEntry extends EnhancedDiv {
                 new EnhancedDiv({ class: "cli-name", children: project.name + (project.product ? "'s " + project.product : "") }),
                 new EnhancedDiv({ class: "cli-meta", children: project.techstack.join(" · ") }),
                 ...project.points.map(point =>
-                    new EnhancedDiv({ class: "cli-exp-point", children: `- ${point}` })
+                    new MarkdownText({ class: "cli-exp-point", text: `- ${point}` })
                 ),
                 ...project.links.map(link =>
                     new EnhancedDiv({

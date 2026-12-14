@@ -4,6 +4,10 @@ import Workexp from "../models/workexp";
 import SimpleAnchor from "@satvik2101/lucid/utils/SimpleAnchor";
 import { AdaptiveHeading } from "../components/AdaptiveHeading";
 import Button from "@satvik2101/lucid/tags/Button";
+import MarkdownText from "../components/MarkdownText";
+
+
+
 
 class WorkExpEntry extends EnhancedDiv {
     constructor(exp: Workexp, isHidden: boolean = false) {
@@ -14,7 +18,7 @@ class WorkExpEntry extends EnhancedDiv {
                 new EnhancedDiv({ class: "cli-exp-dates", children: `${exp.start} – ${exp.end}` }),
                 new EnhancedDiv({ class: "cli-meta", children: exp.techstack.join(" · ") }),
                 ...exp.points.map(point =>
-                    new EnhancedDiv({ class: "cli-exp-point", children: `- ${point}` })
+                    new MarkdownText({ class: "cli-exp-point", text: `- ${point}` })
                 ),
                 ...(exp.links ? ((exp.links).map(link =>
                     new EnhancedDiv({
