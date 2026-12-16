@@ -42,7 +42,7 @@ body.dark-mode {
 body {
     background: var(--background-color);
     color: var(--text-color);
-    font-family: "Courier New", monospace;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
     line-height: 1.6;
     max-width: 700px;
     margin: auto;
