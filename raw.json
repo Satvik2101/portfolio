@@ -45,9 +45,9 @@
     "workexp": [
         {
             "company": "Salesforce",
-            "shortName": "Salesforce",
+            "shortName": "Salesforce (promoted from Associate MTS, Aug 2025)",
             "location": "Hyderabad",
-            "role": "Member of Technical Staff (promoted from Associate MTS, Aug 2025)",
+            "role": "Member of Technical Staff",
             "start": "Jun 2024",
             "end": "Present",
             "points": [
@@ -82,10 +82,10 @@
             "shortName": "Coding Ninjas",
             "location": "Delhi",
             "role": "Technical Content Writer Intern",
-            "start": "Sept 2022",
+            "start": "Sep 2022",
             "end": "Dec 2022",
             "points": [
-                "Wrote 30+ technical guides on AWS, Puppet, Cryptography,etc. ",
+                "Wrote 41 technical guides on AWS, Puppet, Cryptography, etc. ",
                 "Explained complex tools through hands-on walkthroughs."
             ],
             "techstack": [
@@ -107,14 +107,14 @@
             "location": "Delhi",
             "role": "App Developer Intern",
             "start": "Dec 2021",
-            "end": "March 2022",
+            "end": "Mar 2022",
             "techstack": [
                 "Flutter",
                 "SQLite",
                 "Arduino"
             ],
             "points": [
-                "Built ECG recorder: Flutter + Bluetooth linking to Arduino-based hardware",
+                "Built ECG recorder: Flutter + Bluetooth linking to Arduino-based hardware.",
                 "Stored data locally with SQLite."
             ],
             "hue-degree": 160
