@@ -18,7 +18,7 @@ As a very basic example,
 can be written as
 
 ```ts
-new A().href("wwww.google.com").target("_blank").populate("Google")
+new A().href("www.google.com").target("_blank").populate("Google")
 ```
  
 For more information, see the [Lucid repo](https://www.github.com/Satvik2101/lucid).
@@ -46,10 +46,10 @@ This is the only folder that is uploaded to S3, and everything in this folder is
 Contains helper scripts that do various things. 
 
 ### gen.js
-Generates the HTML files from the built JS files, builds sitemap.xml from src/, and adds Google Analytis tag (ganalyticstag.txt) to each HTML file.
+Generates the HTML files from the built JS files, builds sitemap.xml from src/, and adds Google Analytics tag (ganalyticstag.txt) to each HTML file.
 
 ### manifest.js
-Recurively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents. This manifest is later uploaded to S3. 
+Recursively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents. This manifest is later uploaded to S3. 
 When doing an update of the website, we compare the remote manifest with the locally generated one to figure out which files need to be added, updated (and hence have their Cloudfront caches invalidated), or deleted.
 
 ### notes_gen.js
