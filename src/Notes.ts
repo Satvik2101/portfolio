@@ -25,7 +25,7 @@ class Notes extends Tag {
                 url: "https://www.satvikgupta.com/notes",
                 stylesheets: [
                     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css",
-                    "/styles.css"
+                    "./styles.css"
                 ],
 
             }),
