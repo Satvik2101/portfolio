@@ -21,7 +21,7 @@ class BookNotes extends Tag {
 
             new PortfolioHead({
                 title: "Satvik Gupta - Notes",
-                description: "I'm Satvik Gupta, a Software Developer. This page contains notes of some books I've read over the years. It includes quotes and key takeaways.",
+                description: "This page contains notes of some books I've read over the years. It includes quotes and key takeaways.",
                 url: "https://www.satvikgupta.com/book-notes",
                 stylesheets: [
                     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css",
@@ -30,7 +30,7 @@ class BookNotes extends Tag {
             }),
             new Tag("body", [
                 new H1("Book Notes by Satvik Gupta"),
-                "I'm Satvik Gupta, a Software Developer. This page contains notes of some books I've read over the years. It includes quotes and key takeaways.",
+                "This page contains notes of some books I've read over the years. It includes quotes and key takeaways.",
                 new Br(),
                 new Br(),
                 new Ul(

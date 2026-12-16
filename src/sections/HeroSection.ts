@@ -11,7 +11,7 @@ class HeroSection extends Tag {
             new P([
                 "Satvik Gupta",
                 new Br(),
-                "Backend Engineer · Infra Enthusiast · Code Purist",
+                "MTS at Salesforce - building Salesforce Workspaces, cloud-based development environments, and the platform behind it.",
                 Span.withAttributes({ class: "cursor" }, "|")
             ])
         ])
