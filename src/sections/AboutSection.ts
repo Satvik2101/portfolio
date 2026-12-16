@@ -10,7 +10,7 @@ class AboutSection extends Tag {
             new EnhancedDiv({
                 class: "cli-block",
                 children: [
-                    new P("I write software to solve real problems. I care about elegant architecture, maintanability, and automating the boring stuff."),
+                    new P("I write software to solve real problems. I care about elegant architecture, maintainability, and automating the boring stuff."),
                     new P("Whether it's infrastructure, orchestration workflows, or simple Python scripts, I build with intention.")
                 ]
             })
