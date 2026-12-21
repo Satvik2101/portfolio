@@ -41,6 +41,14 @@ Also contains images, favicon, CSS files, etc.
 
 This is the only folder that is uploaded to S3, and everything in this folder is uploaded.
 
+### Lucid playground
+
+`/lucid-playground` lets visitors write Lucid code and see the result. It runs entirely in the browser: the page is `src/Lucid-Playground.ts`, the editor and output are in `web/scripts/lucid-playground.js`, and `web/scripts/lucid-runner.js` runs the code. The editor is Monaco, loaded from a CDN.
+
+`gen.js` packs the installed version of Lucid into `web/scripts/lucid-package.json` (not committed), which the playground uses to run code and to provide autocomplete.
+
+Visitors' code runs in sandboxed iframes. Never add `allow-same-origin` to them, as that would give the code access to the rest of the site.
+
 ## helpers 
 
 Contains helper scripts that do various things. 

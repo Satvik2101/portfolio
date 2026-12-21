@@ -14,12 +14,14 @@ const Login = require("../build/Login").default;
 const Success = require("../build/Success").default;
 const Year = require("../build/Year").default;
 const BookNotes = require("../build/Book-Notes").default;
+const LucidPlayground = require("../build/Lucid-Playground").default;
 
 // Configuration
 const RAW_DATA_PATH = "./raw.json";
 const WEB_DIR = "./web";
 const GANALYTICS_TAG_PATH = "./ganalyticstag.txt";
 const SITEMAP_PATH = "./web/sitemap.xml";
+const LUCID_BUNDLE_PATH = "./web/scripts/lucid-package.json";
 
 // Files to ignore in sitemap
 const SITEMAP_IGNORE_FILES = ['404.html', 'index.html'];
@@ -44,7 +46,8 @@ function generatePages(rawData) {
         { component: new Login(), output: "login.html" },
         { component: new Success(), output: "success.html" },
         { component: new Year(), output: "year.html" },
-        { component: new BookNotes(), output: "book-notes.html" }
+        { component: new BookNotes(), output: "book-notes.html" },
+        { component: new LucidPlayground(), output: "lucid-playground.html" }
     ];
 
     pages.forEach(({ component, output }) => {
@@ -52,6 +55,27 @@ function generatePages(rawData) {
         fs.writeFileSync(outputPath, component.toString());
         console.log(`Generated: ${outputPath}`);
     });
+}
+
+/**
+ * Write the installed Lucid package (code and type definitions) to a single file for the playground
+ */
+function generateLucidBundle() {
+    const root = path.dirname(require.resolve("@satvik2101/lucid/package.json"));
+    const { version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+    const bundle = { version, js: {}, types: {} };
+
+    for (const dir of ["", "tags", "utils"]) {
+        for (const file of fs.readdirSync(path.join(root, dir)).sort()) {
+            const target = file.endsWith(".d.ts") ? bundle.types : file.endsWith(".js") ? bundle.js : null;
+            if (target) {
+                target[path.posix.join(dir, file)] = fs.readFileSync(path.join(root, dir, file), "utf8");
+            }
+        }
+    }
+
+    fs.writeFileSync(LUCID_BUNDLE_PATH, JSON.stringify(bundle));
+    console.log(`Generated: ${LUCID_BUNDLE_PATH}`);
 }
 
 /**
@@ -176,6 +200,9 @@ function generate() {
 
         // Generate HTML pages from TypeScript
         generatePages(rawData);
+
+        // Package Lucid for the playground
+        generateLucidBundle();
 
         // Inject analytics
         const { tag: analyticsTag, identifier: analyticsIdentifier } = readAnalyticsTag();

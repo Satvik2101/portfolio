@@ -156,6 +156,10 @@
                 {
                     "name": "Lucid",
                     "url": "https://github.com/Satvik2101/Lucid"
+                },
+                {
+                    "name": "Playground (Try out Lucid in your browser!)",
+                    "url": "https://www.satvikgupta.com/lucid-playground"
                 }
             ],
             "points": [

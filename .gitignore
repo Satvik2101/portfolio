@@ -5,4 +5,5 @@ build/
 .env
 web/*.html
 web/sitemap.xml
+web/scripts/lucid-package.json
 .DS_Store
