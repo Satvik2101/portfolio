@@ -24,21 +24,35 @@ const s3 = new S3Client({
     endpoint: `https://s3.${AWS_REGION}.amazonaws.com`
 });
 
-const cloudfront = new CloudFrontClient({ region: AWS_REGION });
+const cloudfront = new CloudFrontClient({ region: "us-east-1" }); // CloudFront is global
 
 // Content type mapping
 const CONTENT_TYPES = {
-    '.html': 'text/html',
-    'xml': 'text/xml',
-    '.css': 'text/css',
-    '.js': 'application/javascript',
-    '.json': 'application/json',
+    '.html': 'text/html; charset=utf-8',
+    '.xml': 'text/xml; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
+    '.md': 'text/markdown; charset=utf-8',
+    '.csv': 'text/csv; charset=utf-8',
+    '.ics': 'text/calendar; charset=utf-8',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
-    '.pdf': 'application/pdf'
+    '.gif': 'image/gif',
+    '.webp': 'image/webp',
+    '.ico': 'image/x-icon',
+    '.pdf': 'application/pdf',
+    '.woff': 'font/woff',
+    '.woff2': 'font/woff2',
+    '.mp4': 'video/mp4',
+    '.webm': 'video/webm'
 };
+
+// Set when anything fails, so we skip the manifest upload and exit non-zero.
+let failed = false;
 
 /**
  * Validate required environment variables
@@ -116,6 +130,19 @@ function getContentType(file) {
 }
 
 /**
+ * Cache-Control for a file. Filenames aren't content-hashed, so nothing is
+ * immutable: pages/scripts/styles are revalidated on each request, while
+ * static assets may be cached for a day (changed ones are invalidated in
+ * CloudFront; browsers pick them up within the max-age).
+ */
+function getCacheControl(file) {
+    if (file.startsWith("assets/")) {
+        return "public, max-age=86400";
+    }
+    return "public, max-age=0, must-revalidate";
+}
+
+/**
  * Convert file path to S3 key (remove .html extension)
  */
 function getS3Key(file) {
@@ -159,6 +186,7 @@ async function uploadToS3(compareResults) {
             Key: key,
             Body: body,
             ContentType: getContentType(file),
+            CacheControl: getCacheControl(file),
         });
 
         try {
@@ -166,7 +194,20 @@ async function uploadToS3(compareResults) {
             console.log(`Uploaded: ${filePath} → ${key}`);
         } catch (error) {
             console.error(`Failed to upload ${file}:`, error);
+            failed = true;
         }
+    }
+
+    // Delete files that no longer exist locally
+    if (toDelete.length > 0) {
+        await deleteFromS3(toDelete);
+    }
+
+    // Only publish the manifest if everything succeeded; otherwise the next
+    // run would think the failed files are already deployed.
+    if (failed) {
+        console.error("Skipping manifest upload because of earlier failures.");
+        return;
     }
 
     // Upload the manifest file
@@ -177,17 +218,14 @@ async function uploadToS3(compareResults) {
             Key: MANIFEST_KEY,
             Body: manifestStream,
             ContentType: "application/json",
+            CacheControl: "no-store",
         });
 
         await s3.send(manifestCommand);
         console.log(`Uploaded: ${LOCAL_MANIFEST_PATH} → ${MANIFEST_KEY}`);
     } catch (error) {
         console.error(`Failed to upload manifest:`, error);
-    }
-
-    // Delete files that no longer exist locally
-    if (toDelete.length > 0) {
-        await deleteFromS3(toDelete);
+        failed = true;
     }
 }
 
@@ -195,38 +233,69 @@ async function uploadToS3(compareResults) {
  * Delete files from S3
  */
 async function deleteFromS3(filesToDelete) {
-    const deleteParams = {
-        Bucket: BUCKET,
-        Delete: {
-            Objects: filesToDelete.map(file => ({ Key: getS3Key(file) })),
-            Quiet: false,
-        },
-    };
+    const BATCH_SIZE = 1000; // S3 DeleteObjects limit
 
-    try {
-        const result = await s3.send(new DeleteObjectsCommand(deleteParams));
-        console.log("Deleted:", result.Deleted.map(obj => obj.Key));
+    for (let i = 0; i < filesToDelete.length; i += BATCH_SIZE) {
+        const batch = filesToDelete.slice(i, i + BATCH_SIZE);
+        const deleteParams = {
+            Bucket: BUCKET,
+            Delete: {
+                Objects: batch.map(file => ({ Key: getS3Key(file) })),
+                Quiet: false,
+            },
+        };
 
-        if (result.Errors && result.Errors.length) {
-            console.error("Delete errors:", result.Errors);
+        try {
+            const result = await s3.send(new DeleteObjectsCommand(deleteParams));
+            console.log("Deleted:", (result.Deleted || []).map(obj => obj.Key));
+
+            if (result.Errors && result.Errors.length) {
+                console.error("Delete errors:", result.Errors);
+                failed = true;
+            }
+        } catch (error) {
+            console.error("Batch delete failed:", error);
+            failed = true;
         }
-    } catch (error) {
-        console.error("Batch delete failed:", error);
     }
 }
 
 /**
- * Invalidate changed files in CloudFront
+ * CloudFront paths to invalidate for a file: its S3 key, plus the directory
+ * path (e.g. "/" or "/notes/") when it is an index page, since those are
+ * requested without the "index" suffix.
+ */
+function getInvalidationPaths(file) {
+    const key = getS3Key(file);
+    const paths = ["/" + key];
+    if (path.posix.basename(key) === "index") {
+        const dir = path.posix.dirname(key);
+        paths.push(dir === "." ? "/" : `/${dir}/`);
+    }
+    return paths;
+}
+
+/**
+ * Invalidate changed, new and deleted files in CloudFront
+ * (new ones may have a cached 404; deleted ones would otherwise keep being served).
  */
 async function invalidateChangedFiles(compareResults) {
-    const changedFiles = compareResults.upload.changed;
+    const files = [
+        ...compareResults.upload.changed,
+        ...compareResults.upload.new,
+        ...compareResults.delete,
+    ];
 
-    if (changedFiles.length === 0) {
-        console.log("No changed files to invalidate.");
+    if (files.length === 0) {
+        console.log("No files to invalidate.");
         return;
     }
 
-    const paths = changedFiles.map(file => "/" + getS3Key(file));
+    let paths = [...new Set(files.flatMap(getInvalidationPaths))];
+    // CloudFront allows at most 3000 paths per invalidation request.
+    if (paths.length > 3000) {
+        paths = [DEPLOY_PREFIX ? `/${DEPLOY_PREFIX}/*` : "/*"];
+    }
     console.log("Invalidating paths:", paths);
 
     const command = new CreateInvalidationCommand({
@@ -245,6 +314,7 @@ async function invalidateChangedFiles(compareResults) {
         console.log("CloudFront invalidation created:", result.Invalidation.Id);
     } catch (error) {
         console.error("Failed to create CloudFront invalidation:", error);
+        failed = true;
     }
 }
 
@@ -260,6 +330,11 @@ async function upload() {
         const compareResults = await compareManifests();
         await uploadToS3(compareResults);
         await invalidateChangedFiles(compareResults);
+
+        if (failed) {
+            console.error("Upload process finished with errors.");
+            process.exit(1);
+        }
 
         console.log("Upload process completed successfully!");
     } catch (error) {

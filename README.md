@@ -2,7 +2,7 @@
 
 This is the code for my website, hosted at [https://www.satvikgupta.com](https://www.satvikgupta.com).
 
-I'm using S3 and CloudFront to host the website. The website is built using my own templating engine, [Lucid](https://github.com/Satvik2101/lucid). Lucid converts Typescript code to static HTML files, which are then uploaded to S3 using the AWS CLI. 
+I'm using S3 and CloudFront to host the website. The website is built using my own templating engine, [Lucid](https://github.com/Satvik2101/lucid). Lucid converts Typescript code to static HTML files, which are then uploaded to S3 using the AWS SDK (helpers/upload.js). 
 
 This project contains a lot of scripts and tools that I use to manage my website. I've documented them below.
 
