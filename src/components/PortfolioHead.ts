@@ -63,7 +63,7 @@ class DefaultHeader extends PortfolioHead {
             image: "https://www.satvikgupta.com/assets/images/preview.png",
             imageWidth: 1200,
             imageHeight: 630,
-            imageAlt: "Satvik Gupta: Backend Engineer · Infra Enthusiast · Code Purist",
+            imageAlt: "Satvik Gupta: GitHub, LinkedIn and resume links",
             url: "https://www.satvikgupta.com",
             stylesheets: [
                 "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css",
