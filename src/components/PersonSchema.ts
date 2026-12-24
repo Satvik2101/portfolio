@@ -3,10 +3,11 @@ import { ProfileLinksData } from "./ProfileLinks";
 
 const SITE_URL = "https://www.satvikgupta.com";
 
-// schema.org Person structured data (JSON-LD) for the homepage.
-// Tells search engines this site and the linked profiles are the same person.
+// schema.org structured data (JSON-LD) for the homepage: a ProfilePage whose
+// main entity is me. Tells search engines this site and the linked profiles are
+// the same person. ProfilePage (not a bare Person) is what Google's Rich Results
+// Test recognises.
 const person = {
-    "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: "Satvik Gupta",
@@ -17,10 +18,19 @@ const person = {
     sameAs: ProfileLinksData.filter((link) => link.isProfile).map((link) => link.href),
 };
 
+const profilePage = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}/#profilepage`,
+    url: SITE_URL,
+    name: "Satvik Gupta",
+    mainEntity: person,
+};
+
 class PersonSchema extends Script {
     constructor() {
         // Escape "<" so the JSON can never close the script tag early.
-        super(JSON.stringify(person).replace(/</g, "\\u003c"));
+        super(JSON.stringify(profilePage).replace(/</g, "\\u003c"));
         this.type("application/ld+json");
     }
 }
