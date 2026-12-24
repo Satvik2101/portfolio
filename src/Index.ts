@@ -7,6 +7,7 @@ import Button from "@satvik2101/lucid/tags/Button";
 import H1 from "@satvik2101/lucid/tags/H1";
 import Br from "@satvik2101/lucid/tags/Br";
 import ProfileLinks from "./components/ProfileLinks";
+import PersonSchema from "./components/PersonSchema";
 
 // Import sections
 import TerminalIntro from "./sections/TerminalIntro";
@@ -21,7 +22,7 @@ class Index extends Tag {
     constructor(rawData: { [key: string]: any }) {
         super("html", [
 
-            new DefaultHeader(),
+            new DefaultHeader([new PersonSchema()]),
             new Tag("body", [
 
                 new Header([

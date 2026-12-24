@@ -3,6 +3,7 @@ import Head from "@satvik2101/lucid/tags/Head";
 import Link from "@satvik2101/lucid/tags/Link";
 import Meta from "@satvik2101/lucid/tags/Meta";
 import Title from "@satvik2101/lucid/tags/Title";
+import Tag from "@satvik2101/lucid/utils/Tag";
 
 interface HeaderProps {
     title?: string;
@@ -10,6 +11,7 @@ interface HeaderProps {
     image?: string;
     url?: string;
     stylesheets?: string[];
+    extra?: Tag[];
 }
 
 class PortfolioHead extends Head {
@@ -36,6 +38,7 @@ class PortfolioHead extends Head {
             new Link().rel("preconnect").href("https://fonts.gstatic.com").crossorigin(""),
 
             ...(stylesheets ?? []),
+            ...(props.extra ?? []),
             titleTag
         ])
     }
@@ -43,7 +46,7 @@ class PortfolioHead extends Head {
 
 class DefaultHeader extends PortfolioHead {
 
-    constructor() {
+    constructor(extra: Tag[] = []) {
         super({
             title: "Satvik Gupta",
             description: "Satvik Gupta, software engineer at Salesforce building cloud dev environments on Kubernetes and AWS. Work, projects, notes and resume.",
@@ -53,7 +56,7 @@ class DefaultHeader extends PortfolioHead {
                 "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css",
                 "./styles.css"
             ],
-
+            extra,
         })
     }
 }
