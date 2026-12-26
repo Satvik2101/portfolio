@@ -49,6 +49,16 @@ This is the only folder that is uploaded to S3, and everything in this folder is
 
 Visitors' code runs in sandboxed iframes. Never add `allow-same-origin` to them, as that would give the code access to the rest of the site.
 
+### Live shell
+
+`/shell` gives visitors a real Linux shell with my work, projects and notes as files. It runs entirely in the browser with [unkernel](https://github.com/pithings/unkernel): the page is `src/Shell.ts`, and `web/scripts/shell.js` boots the kernel and connects the terminal (xterm.js). Nothing is downloaded until the visitor presses Start.
+
+`gen.js` writes the files to `web/scripts/shell-files.json` (not committed), built by `helpers/shell_files.js` from raw.json and the Markdown notes in `content/`.
+
+`content/` holds the Markdown source of the notes. The HTML pages are generated from the same files, see [notes_gen.js](#notes_genjs).
+
+The kernel, Alpine image and xterm.js are loaded from jsDelivr at pinned versions, so they aren't in our S3 bucket. The kernel and the Alpine image must come from the same unkernel release, so upgrade them together and update the image's hash in `shell.js`.
+
 ## helpers 
 
 Contains helper scripts that do various things. 
