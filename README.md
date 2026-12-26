@@ -72,7 +72,7 @@ When doing an update of the website, we compare the remote manifest with the loc
 
 ### notes_gen.js
 
-Generates the notes pages in `web/notes` and `web/book-notes` from the Markdown in `content/`, with Pandoc and `notes_template.html`. It runs as part of `make all`, or on its own with `make notes`. The HTML is not committed. Pandoc must be installed (`brew install pandoc`); the deploy uses the version pinned in `deploy.yml`. The PDFs in `web/notes/pdfs` are not generated.
+Generates the notes pages in `web/notes` and `web/book-notes` from the Markdown in `content/`. Pandoc (the `pandoc-wasm` npm package) converts the text, and `src/NotePage.ts` is the page around it. It runs as part of `make all`, and the HTML is not committed. `pandoc-wasm` is pinned to an exact version because newer Pandoc versions can change the output, so check the pages when upgrading it. The PDFs in `web/notes/pdfs` are not generated.
 
 ### resetAnalytics.js
 

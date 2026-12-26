@@ -15,6 +15,7 @@
         "@satvik2101/lucid": "^0.1.1"
     },
     "devDependencies": {
+        "pandoc-wasm": "1.2.0",
         "typescript": "^7.0.2"
     }
 }
