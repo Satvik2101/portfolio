@@ -62,7 +62,7 @@ When doing an update of the website, we compare the remote manifest with the loc
 
 ### notes_gen.js
 
-Misnamed actually, it doesn't generate the notes, it modifies the HTML files generated from Markdown. It adds a link to styles.css, links the PDF file, etc.
+Generates the notes pages in `web/notes` and `web/book-notes` from the Markdown in `content/`, with Pandoc and `notes_template.html`. After editing a note, run `make notes` (needs `brew install pandoc`) and commit the generated HTML too: the deploy does not run it. The PDFs in `web/notes/pdfs` are not generated.
 
 ### resetAnalytics.js
 

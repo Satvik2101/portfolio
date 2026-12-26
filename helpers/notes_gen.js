@@ -1,43 +1,56 @@
-const fs = require('fs');
-const notes = process.argv.slice(2);
+"use strict";
 
-// Loop through each note in the notes array
-for (let i = 0; i < notes.length; i++) {
-    const note = notes[i];
-    const htmlPath = `web/notes/${note}.html`;
+// Generates web/notes/*.html and web/book-notes/*.html from the Markdown in
+// content/, using Pandoc (https://pandoc.org), which must be installed.
+// Run with "make notes" after editing a note, and commit the result.
 
-    // Read the corresponding HTML file and modify it
-    fs.readFile(htmlPath, 'utf-8', (err, data) => {
-        if (err) {
-            console.error(`Error reading file ${htmlPath}: ${err}`);
-            return;
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+
+const TEMPLATE = path.join(__dirname, "notes_template.html");
+const ANALYTICS_TAG = "ganalyticstag.txt";
+
+// Course notes get a contents list, a PDF link and MathJax. DiS only has simple
+// maths, which Pandoc writes as plain HTML, and needs a deeper contents list.
+const DEFAULTS = { tocDepth: 4, mathjax: true };
+const OVERRIDES = { DiS: { tocDepth: 5, mathjax: false } };
+
+function courseNoteArgs(name) {
+    const { tocDepth, mathjax } = { ...DEFAULTS, ...OVERRIDES[name] };
+    return [
+        "--css", "../styles/notes_style.css",
+        "--toc", `--toc-depth=${tocDepth}`,
+        // The page title is the h1, so the note's own headings start at h2.
+        "--shift-heading-level-by=1",
+        "--variable", `name=${name}`,
+        ...(mathjax ? ["--mathjax", "--variable", "mathjax=true"] : []),
+    ];
+}
+
+function generate(dir, extraArgs) {
+    const folder = path.join("content", dir);
+    for (const file of fs.readdirSync(folder).filter((file) => file.endsWith(".md")).sort()) {
+        const name = path.basename(file, ".md");
+        const markdown = fs.readFileSync(path.join(folder, file), "utf8");
+        const [firstLine] = markdown.split("\n", 1);
+        if (!firstLine.startsWith("# ")) {
+            throw new Error(`${folder}/${file} must start with a "# Title" line`);
         }
 
-        //add ontouchmove="" to the html tag
-        data = data.replace('<html', '<html ontouchmove=""');
-        data = data.replace("styles.css", "../styles/notes_style.css")
-
-        // Add the PDF link after the author field
-        const navStartIndex = data.indexOf('<nav');
-        const navEndIndex = data.indexOf('</nav>');
-
-
-        const nav = data.slice(navStartIndex, navEndIndex);
-        // console.log(navStartIndex, nav)
-
-        const navStartTagEnd = nav.indexOf('>') + 1;
-        console.log(nav.slice(0, navStartTagEnd));
-        const pdfLink = `<div class="pdf_link_container"><a class="pdf_link" href="/notes/pdfs/${note}.pdf">Download as PDF</a></div>`;
-        const modifiedNav = nav.slice(0, navStartTagEnd) + pdfLink + nav.slice(navStartTagEnd);
-        const finalData = data.slice(0, navStartIndex) + modifiedNav + data.slice(navEndIndex);
-
-        // Write the modified HTML file back to disk
-        fs.writeFile(htmlPath, finalData, 'utf-8', (err) => {
-            if (err) {
-                console.error(`Error writing file ${htmlPath}: ${err}`);
-            } else {
-                console.log(`Successfully modified ${htmlPath}`);
-            }
-        });
-    });
+        const output = path.join("web", dir, `${name}.html`);
+        execFileSync("pandoc", [
+            "--from", "markdown", "--to", "html5", "--standalone",
+            "--template", TEMPLATE,
+            "--metadata", `title=${firstLine.slice(2).trim()}`,
+            "--metadata", "author=Satvik Gupta",
+            "--include-in-header", ANALYTICS_TAG,
+            ...extraArgs(name),
+            "--output", output,
+        ], { input: markdown.slice(firstLine.length), stdio: ["pipe", "inherit", "inherit"] });
+        console.log(`Generated: ${output}`);
+    }
 }
+
+generate("notes", courseNoteArgs);
+generate("book-notes", () => ["--css", "../styles.css"]);
