@@ -18,13 +18,13 @@ interface NotePageProps {
     // HTML that Pandoc generated from the note's Markdown.
     body: string;
     // Course notes only: a sidebar with the contents list and a link to the PDF.
+    // These pages also load MathJax.
     sidebar?: { contents: string, pdfUrl: string };
-    mathjax?: boolean;
 }
 
 // The page around a note. helpers/notes_gen.js renders one for each file in content/.
 class NotePage extends Tag {
-    constructor({ title, stylesheet, body, sidebar, mathjax }: NotePageProps) {
+    constructor({ title, stylesheet, body, sidebar }: NotePageProps) {
         super("html", [
             new Head([
                 new Meta().charset("utf-8"),
@@ -33,7 +33,7 @@ class NotePage extends Tag {
                 new Title(title),
                 new Style(sidebar ? BASE_STYLES : BASE_STYLES + BOOK_NOTE_STYLES),
                 new Link().rel("stylesheet").href(stylesheet),
-                mathjax ? new Script().src(MATHJAX_URL) : "",
+                sidebar ? new Script().src(MATHJAX_URL) : "",
             ]),
             new Tag("body", [
                 new Header([

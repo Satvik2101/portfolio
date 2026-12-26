@@ -12,11 +12,6 @@ const NotePage = require("../build/NotePage").default;
 const SEPARATOR = "<!-- end of contents -->";
 const TEMPLATE = `$table-of-contents$\n${SEPARATOR}\n$body$`;
 
-// DiS only has simple maths, which Pandoc writes as plain HTML, and needs a
-// deeper contents list.
-const COURSE_NOTE_DEFAULTS = { tocDepth: 4, mathjax: true };
-const COURSE_NOTE_OVERRIDES = { DiS: { tocDepth: 5, mathjax: false } };
-
 function readNotes(dir) {
     const folder = path.join("content", dir);
     return fs.readdirSync(folder).filter((file) => file.endsWith(".md")).sort().map((file) => {
@@ -53,16 +48,15 @@ async function generate() {
     }
 
     for (const { name, title, markdown } of readNotes("notes")) {
-        const { tocDepth, mathjax } = { ...COURSE_NOTE_DEFAULTS, ...COURSE_NOTE_OVERRIDES[name] };
         const { contents, body } = await toHtml(markdown, {
             "table-of-contents": true,
-            "toc-depth": tocDepth,
+            "toc-depth": 4,
             // The page title is the h1, so the note's own headings start at h2.
             "shift-heading-level-by": 1,
-            "html-math-method": { method: mathjax ? "mathjax" : "plain" },
+            "html-math-method": { method: "mathjax" },
         });
         writePage("notes", name, {
-            title, body, mathjax,
+            title, body,
             stylesheet: "../styles/notes_style.css",
             sidebar: { contents, pdfUrl: `/notes/pdfs/${name}.pdf` },
         });
