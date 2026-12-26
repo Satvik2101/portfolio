@@ -1,54 +1,20 @@
 "use strict";
 
 // Builds the file tree visitors see in the live shell's home folder (/shell),
-// from raw.json and the notes pages. Returned as nested objects: a string is a
+// from raw.json and the Markdown notes in content/. Returned as nested objects: a string is a
 // file's content, an object is a folder.
 
 const fs = require("fs");
 const path = require("path");
-const TurndownService = require("turndown");
-const { gfm } = require("turndown-plugin-gfm");
 
 const SITE_URL = "https://www.satvikgupta.com";
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-function createConverter(pageUrl) {
-    const converter = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced", bulletListMarker: "-" });
-    converter.use(gfm);
-    converter.remove(["script", "style", "nav", "title"]);
-    // These files are read as plain text, so Markdown escapes would only be noise.
-    converter.escape = (text) => text;
-    // Pandoc keeps the TeX source in span.math; leave it untouched.
-    converter.addRule("math", {
-        filter: (node) => node.nodeName === "SPAN" && node.classList.contains("math"),
-        replacement: (_, node) => node.textContent,
-    });
-    // Relative links and images don't resolve in the shell: point them at the site.
-    const absolute = (href) => {
-        try { return new URL(href, pageUrl).href; } catch { return href; }
-    };
-    converter.addRule("image", {
-        filter: "img",
-        replacement: (_, node) => `[image: ${node.getAttribute("alt") || "figure"}](${absolute(node.getAttribute("src") || "")})`,
-    });
-    converter.addRule("link", {
-        filter: (node) => node.nodeName === "A" && !!node.getAttribute("href"),
-        replacement: (content, node) => `[${content}](${absolute(node.getAttribute("href"))})`,
-    });
-    return converter;
-}
-
-function convertPages(dir) {
-    const files = {};
-    for (const file of fs.readdirSync(path.join("web", dir)).sort()) {
-        if (!file.endsWith(".html")) continue;
-        const name = path.basename(file, ".html");
-        const html = fs.readFileSync(path.join("web", dir, file), "utf8");
-        const body = html.slice(html.indexOf("<body"), html.lastIndexOf("</body>"));
-        files[`${name}.md`] = createConverter(`${SITE_URL}/${dir}/${name}`).turndown(body) + "\n";
-    }
-    return files;
+function readNotes(dir) {
+    const folder = path.join("content", dir);
+    const files = fs.readdirSync(folder).filter((file) => file.endsWith(".md")).sort();
+    return Object.fromEntries(files.map((file) => [file, fs.readFileSync(path.join(folder, file), "utf8")]));
 }
 
 const bullets = (items) => items.map((item) => `- ${item.trim()}`).join("\n");
@@ -96,8 +62,8 @@ can break anything. Changes are gone when you close the tab.
         "links.md": links([{ name: "Website", url: SITE_URL }, ...profileLinks.map(({ name, href }) => ({ name, url: href }))]) + "\n",
         work,
         projects,
-        notes: { ...convertPages("notes"), "pdfs.md": links(pdfs.map((file) => ({ name: file, url: `${SITE_URL}/notes/pdfs/${file}` }))) + "\n" },
-        "book-notes": convertPages("book-notes"),
+        notes: { ...readNotes("notes"), "pdfs.md": links(pdfs.map((file) => ({ name: file, url: `${SITE_URL}/notes/pdfs/${file}` }))) + "\n" },
+        "book-notes": readNotes("book-notes"),
     };
 }
 
