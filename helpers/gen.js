@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 // Import TypeScript compiled classes
 const Index = require("../build/Index").default;
@@ -37,20 +38,42 @@ function readRawData() {
 }
 
 /**
+ * Get the commit and time shown in the site footer.
+ * The deploy runs right after the build, so the build time stands in for the deploy time.
+ */
+function getBuildInfo() {
+    let commit = (process.env.COMMIT_SHA || "").trim();
+
+    if (!commit) {
+        try {
+            commit = execFileSync("git", ["rev-parse", "HEAD"], {
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "ignore"]
+            }).trim();
+        } catch {
+            // Not a git checkout, or git isn't installed: build without a commit
+            commit = "";
+        }
+    }
+
+    return { commit, deployedAt: new Date() };
+}
+
+/**
  * Generate HTML pages from TypeScript components
  */
-function generatePages(rawData) {
+function generatePages(rawData, buildInfo) {
     const pages = [
-        { component: new Index(rawData), output: "index.html" },
-        { component: new More(rawData), output: "more.html" },
-        { component: new Notes(), output: "notes.html" },
-        { component: new Error404(), output: "404.html" },
+        { component: new Index(rawData, buildInfo), output: "index.html" },
+        { component: new More(rawData, buildInfo), output: "more.html" },
+        { component: new Notes(buildInfo), output: "notes.html" },
+        { component: new Error404(buildInfo), output: "404.html" },
         { component: new TimeTable(), output: "time-table.html" },
         { component: new Conway(), output: "conway.html" },
         { component: new Login(), output: "login.html" },
         { component: new Success(), output: "success.html" },
         { component: new Year(), output: "year.html" },
-        { component: new BookNotes(), output: "book-notes.html" },
+        { component: new BookNotes(buildInfo), output: "book-notes.html" },
         { component: new LucidPlayground(), output: "lucid-playground.html" },
         { component: new Shell(), output: "shell.html" }
     ];
@@ -204,7 +227,7 @@ function generate() {
         const rawData = readRawData();
 
         // Generate HTML pages from TypeScript
-        generatePages(rawData);
+        generatePages(rawData, getBuildInfo());
 
         // Package Lucid for the playground
         generateLucidBundle();

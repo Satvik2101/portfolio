@@ -66,6 +66,8 @@ Contains helper scripts that do various things.
 ### gen.js
 Generates the HTML files from the built JS files, builds sitemap.xml from src/, and adds Google Analytics tag (ganalyticstag.txt) to each HTML file.
 
+It also passes the commit ID and the build time to the main pages, which show them in the footer (`src/components/SiteFooter.ts`). The commit comes from `COMMIT_SHA`, which the deploy workflow sets, or from git when building locally. These pages change on every build, so they are uploaded on every deploy.
+
 ### manifest.js
 Recursively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents. This manifest is later uploaded to S3. 
 When doing an update of the website, we compare the remote manifest with the locally generated one to figure out which files need to be added, updated (and hence have their Cloudfront caches invalidated), or deleted.

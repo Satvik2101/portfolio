@@ -315,3 +315,11 @@ body.cli .motd.plain-mode {
 .workexp-show-all-button:hover {
     background-color: var(--mode-toggle-hover-background-color);
 }
+
+/* === Site footer (commit and deploy time) === */
+.site-footer {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--motd-color);
+}

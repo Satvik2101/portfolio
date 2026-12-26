@@ -3,6 +3,7 @@ import Header from "@satvik2101/lucid/tags/Header"
 
 import Tag from "@satvik2101/lucid/utils/Tag";
 import { DefaultHeader } from "./components/PortfolioHead";
+import SiteFooter, { BuildInfo } from "./components/SiteFooter";
 import Button from "@satvik2101/lucid/tags/Button";
 import H1 from "@satvik2101/lucid/tags/H1";
 import Br from "@satvik2101/lucid/tags/Br";
@@ -19,7 +20,7 @@ import AboutSection from "./sections/AboutSection";
 import { NavigateTo } from "./components/NavigateTo";
 
 class Index extends Tag {
-    constructor(rawData: { [key: string]: any }) {
+    constructor(rawData: { [key: string]: any }, buildInfo: BuildInfo) {
         super("html", [
 
             new DefaultHeader([new PersonSchema()]),
@@ -39,6 +40,7 @@ class Index extends Tag {
                 new NavigateTo({ href: "./notes", cliText: "ls ~/notes", plainText: "Read my CS notes", iconClass: "fa-solid fa-book", }),
                 new NavigateTo({ href: "./shell", cliText: "ssh satvikgupta.com", plainText: "Explore in a live Linux shell", iconClass: "fa-solid fa-terminal", }),
                 new NavigateTo({ href: "./more", cliText: "./.show-more.sh", plainText: "Cool, show me more!", iconClass: "fa-duotone fa-solid fa-link", }),
+                new SiteFooter(buildInfo)
             ]),
 
             new Br(),
