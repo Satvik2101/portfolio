@@ -36,6 +36,16 @@ jobs:
       - name: Install dependencies
         run: npm ci --include=dev
 
+      # Pinned so that the notes pages only change when we choose to upgrade.
+      - name: Install Pandoc
+        env:
+          PANDOC_VERSION: 3.8.3
+          PANDOC_SHA256: d7fac78b58b8c8da39254955eff321233ab97d74e8b2d461c0f0719a1fb5f357
+        run: |
+          curl -fsSL --retry 3 -o /tmp/pandoc.deb "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb"
+          echo "${PANDOC_SHA256}  /tmp/pandoc.deb" | sha256sum --check
+          sudo dpkg -i /tmp/pandoc.deb
+
       - name: Set PR deploy prefix
         if: github.event_name == 'pull_request'
         run: |

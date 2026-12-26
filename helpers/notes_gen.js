@@ -2,7 +2,7 @@
 
 // Generates web/notes/*.html and web/book-notes/*.html from the Markdown in
 // content/, using Pandoc (https://pandoc.org), which must be installed.
-// Run with "make notes" after editing a note, and commit the result.
+// Runs before gen.js, which adds the pages to the sitemap.
 
 const fs = require("fs");
 const path = require("path");
@@ -30,6 +30,7 @@ function courseNoteArgs(name) {
 
 function generate(dir, extraArgs) {
     const folder = path.join("content", dir);
+    fs.mkdirSync(path.join("web", dir), { recursive: true });
     for (const file of fs.readdirSync(folder).filter((file) => file.endsWith(".md")).sort()) {
         const name = path.basename(file, ".md");
         const markdown = fs.readFileSync(path.join(folder, file), "utf8");

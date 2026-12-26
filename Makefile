@@ -25,7 +25,7 @@ gen:
 
 # Build without TypeScript compilation
 .PHONY: build
-build: gen
+build: notes gen
 
 # Build with TypeScript compilation
 .PHONY: build-full
