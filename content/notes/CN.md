@@ -228,7 +228,7 @@ Suppose there's a network with many nodes, and node A wants to send some data to
 
    Data is divided into small sized packets for transmission. This increased efficiency, reduces chances of lost data,etc.
 
-   1.**Virtual Circuit** - Source establishes a (virtual) path that the data will follow. Each packet goes through the same route.
+   1. **Virtual Circuit** - Source establishes a (virtual) path that the data will follow. Each packet goes through the same route.
 
    2. **Datagram Switching** - Source doesn't decide any route. It sends each packet to the next nodes. Each node can decide where to forward the packets. Each packet may end up taking a different route. Packets may be delivered in a different order.
 
