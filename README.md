@@ -62,7 +62,7 @@ When doing an update of the website, we compare the remote manifest with the loc
 
 ### notes_gen.js
 
-Misnamed actually, it doesn't generate the notes, it modifies the HTML files generated from Markdown. It adds a link to styles.css, links the PDF file, etc.
+Generates the notes pages in `web/notes` and `web/book-notes` from the Markdown in `content/`. Pandoc (the `pandoc-wasm` npm package) converts the text, and `src/NotePage.ts` is the page around it. It runs as part of `make all`, and the HTML is not committed. `pandoc-wasm` is pinned to an exact version because newer Pandoc versions can change the output, so check the pages when upgrading it. The PDFs in `web/notes/pdfs` are not generated.
 
 ### resetAnalytics.js
 
