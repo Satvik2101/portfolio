@@ -64,7 +64,7 @@ It tells how systems are physically connected through links. It is a geometric r
 
 Only one connection.
 
-![Bus Topology](https://www.satvikgupta.com/assets/images/cn/bus_topology.png)
+![Bus Topology](../assets/images/cn/bus_topology.png){width=200px}
 
 **_Advantages_**
 
@@ -79,7 +79,7 @@ Only one connection.
 
 ## Ring Topology
 
-![Ring Topology](https://www.satvikgupta.com/assets/images/cn/ring_topology.png)
+![Ring Topology](../assets/images/cn/ring_topology.png){width=200px}
 
 Tokens are used to transfer data. Only one system can hold the token at a time. Token passing is done.
 
@@ -97,14 +97,14 @@ Tokens are used to transfer data. Only one system can hold the token at a time. 
 
 Uses a central hub.
 
-![Star Topology](https://www.satvikgupta.com/assets/images/cn/star_topology.png)
+![Star Topology](../assets/images/cn/star_topology.png){width=200px}
 
 **_ Advantages and disadvantages same as of any centralized system_**
 Hub can also be expensive.
 
 ## Mesh Topology
 
-![Mesh](https://www.satvikgupta.com/assets/images/cn/mesh_topology.png)
+![Mesh](../assets/images/cn/mesh_topology.png){width=200px}
 
 **_Advantages_**
 
@@ -121,7 +121,7 @@ Hub can also be expensive.
 
 Tree structure.
 
-![Tree Topology](https://www.satvikgupta.com/assets/images/cn/tree_topology.png)
+![Tree Topology](../assets/images/cn/tree_topology.png){width=200px}
 
 ---
 
@@ -132,7 +132,7 @@ Given by ISO.
 
 The OSI model is a layered framework for the design of network systems that allows communication btw all types of computer systems.The purpose of OSI model is to facilitate communication btw different systems without requiring changes to the logic of underlying hardware and software.
 
-![OSI](https://www.satvikgupta.com/assets/images/cn/osi.jpg)
+![OSI](../assets/images/cn/osi.jpg){width=400px}
 
 ## Data in layers:
 
@@ -170,23 +170,23 @@ It is responsible for moving physical bits. It defines:
 
 - Optical Fiber
 
-  ![Transmission through Optical Fiber](https://www.satvikgupta.com/assets/images/cn/optical_fibre_transmission.jpeg)
+  ![Transmission through Optical Fiber](../assets/images/cn/optical_fibre_transmission.jpeg){width=30%}
 
 - Coaxial Fiber
 
-  ![Coaxial Fiber](https://www.satvikgupta.com/assets/images/cn/Coaxial-Cable.png)
+  ![Coaxial Fiber](../assets/images/cn/Coaxial-Cable.png){width=30%}
 
 - Twisted pair cable
 
-  ![Twisted Pair Cable](https://www.satvikgupta.com/assets/images/cn/twisted_pair.jpg)
+  ![Twisted Pair Cable](../assets/images/cn/twisted_pair.jpg){width=30%}
 
 - Unshielded Twisted Pair (USTC)
 
-  ![USTC](https://www.satvikgupta.com/assets/images/cn/ustc.png)
+  ![USTC](../assets/images/cn/ustc.png){width=30%}
 
 - Shielded Twisted Pair (STC)
 
-  ![STC](https://www.satvikgupta.com/assets/images/cn/stc.png)
+  ![STC](../assets/images/cn/stc.png){width=30%}
 
 ### **Wireless/Unguided Media**: 
 Radio wave, microwave, and infrared
@@ -201,7 +201,7 @@ Electromagnetic Spectrum for Wireless Communication
 
 Ground, Sky, Line of Sight 
 
-![Propagation Methods](https://www.satvikgupta.com/assets/images/cn/propagation_methods.jpg)
+![Propagation Methods](../assets/images/cn/propagation_methods.jpg){width=200px}
 
 ## Bands
 |         Band         |    Range    |    Propagation    | Application                               |
@@ -659,7 +659,7 @@ It's a method of dividing 2 binary numbers.
 
 It follows the rules and logic of normal division, with subtraction step replaced by bitwise XOR. 
 
-![](https://www.satvikgupta.com/assets/images/cn/crc.jpg)
+![](../assets/images/cn/crc.jpg)
 
 ## Flow Control
 
@@ -679,7 +679,7 @@ To make sure receiver receives all the data.
 
 - Therefore, 1 bit sequence number is enough. If the first frame is 0, the second frame is 1, the third is again 0, and so on. 
 
-![](https://www.satvikgupta.com/assets/images/cn/stopandwait.JPEG)
+![](../assets/images/cn/stopandwait.JPEG)
 
 ### Formulas
 
@@ -765,7 +765,7 @@ Example case:
 - Sender will receive ACK 7 and move its window to [7,8,9]. 
 - Transmission will continue as normal from here.
 
-![Selective Repeat Example](https://www.satvikgupta.com/assets/images/cn/sr.png)
+![Selective Repeat Example](../assets/images/cn/sr.png){width=60%}
 
 
 ### Data Encoding Techniques
@@ -819,7 +819,7 @@ Mid-bit transition is only for clocking purposes.
 
 0 - 0 voltages
 
-![Data Encoding Techniques](https://www.satvikgupta.com/assets/images/cn/data_encoding.png)
+![Data Encoding Techniques](../assets/images/cn/data_encoding.png)
 
 
 
@@ -874,7 +874,7 @@ For eg, if $T_t$ is 1ms, G is number of frames produced per millisecond.
 $S_{max}=0.184$ at $G=1/2$.
 
 
-![Flowchart for Aloha](https://www.satvikgupta.com/assets/images/cn/aloha.png)
+![Flowchart for Aloha](../assets/images/cn/aloha.png)
 
 The procedure of choosing a random number between 0 and $2^K-1$, incrementing the value of K, and waiting an amount of time based on R, is called the **backoff procedure.**
 
@@ -1307,7 +1307,7 @@ We divided the network into two equal halves - $S_1$, and let's call the other p
 
 Then, we further divided $S'$ into $S_2$ and $S_3$.
 
-![VLSM](https://www.satvikgupta.com/assets/images/cn/subnet.png)
+![VLSM](../assets/images/cn/subnet.png)
 
 ## Header Formats for IP Protocols
 
@@ -1320,7 +1320,7 @@ Whenever a packet is sent using IP (IPv4 or IPv6), it includes data (payload), a
 - The total datagram size is at max 64 KB, or 65535 bytes. 
 - The payload size is maximum 65515 bytes. This happens when the header size is 20 bytes. In case the header size is larger than 20, the max payload size will be decreased accordingly. 
 
-![IPv4 Header Format](https://www.satvikgupta.com/assets/images/cn/ipv4.png)
+![IPv4 Header Format](../assets/images/cn/ipv4.png)
 
 #### VER
 
@@ -1493,7 +1493,7 @@ So, if the header length is 21, we will add 3 bytes of padding to make it 24. Th
 - Only source can fragment packets. Intermediate nodes cannot.
 - Header length is fixed at 40 bytes. 
 
-![IPv6 Header. Length of fields written in brackets. ](https://www.satvikgupta.com/assets/images/cn/ipv6.png)
+![IPv6 Header. Length of fields written in brackets. ](../assets/images/cn/ipv6.png)
 
 **VER** is the same as in IPv4. 
 
@@ -1521,7 +1521,7 @@ IPv6 uses extension headers instead of options. Metadata for routing, authentica
 
 This field is a 8-bit field that contains the type of the extension header (if present), that comes immediately after the IPv6 header. Each extension header contains its own "Next Header" field. The extension headers are thus chained together like this.
 
-![](https://www.satvikgupta.com/assets/images/cn/ipv6next.png)
+![](../assets/images/cn/ipv6next.png)
 
 In some cases, this field is also used to indicate protocols in upper layers, such as TCP or UDP. 
 
@@ -1724,7 +1724,7 @@ Characteristics of TCP are:
 
 ### TCP Header
 
-![TCP Header](https://www.satvikgupta.com/assets/images/cn/tcpheader.jpg)
+![TCP Header](../assets/images/cn/tcpheader.jpg)
 
 
 TCP Header is attached to each TCP Segment. It contains the following fields. It's size can vary from 20-60 bytes. 
@@ -1852,7 +1852,7 @@ A will not send more than 800 bytes to B, and B will not send more than 1200 byt
 
 
 
-![TCP State Diagram](https://www.satvikgupta.com/assets/images/cn/tcp_state_diagram.png)
+![TCP State Diagram](../assets/images/cn/tcp_state_diagram.png)
 
 Dashed lines are for server, solid for client.
 
@@ -2013,7 +2013,7 @@ UDP (User Datagram Protocol) is another transport layer service. It's popular ap
 
 ### Header
 
-![UDP Header](https://www.satvikgupta.com/assets/images/cn/udp-header.png)
+![UDP Header](../assets/images/cn/udp-header.png)
 
 - Header size is fixed at 8 bytes. 
 - Length contains total length (header+data)
@@ -2319,7 +2319,7 @@ In substitution ciphers, we changed the letters/bits, but kept their order the s
 
 One simple transposition cipher is the columnar transposition, shown here.
 
-![image-20230506141817783](https://www.satvikgupta.com/assets/images/cn/transposition_cipher.png)
+![image-20230506141817783](../assets/images/cn/transposition_cipher.png)
 
 Here, MEGABUCK is the secret key that must not be shared with anyone except the receiver. We write the plaintext rowwise, with the number of columns being the length of the key. 
 
@@ -2427,7 +2427,7 @@ Confidentiality and Integrity needs to be maintained in secure channels.
 - Alice cannot claim she never sent the message, or sent a different message, because Bob has the signed version of $m$, and only Alice could have signed it, since only she possesses her private key.
 - Bob cannot claim Alice sent a modified message, because he would have to prove that Alice signed the modified message as well.
 
-![Digitally signing messsages](https://www.satvikgupta.com/assets/images/obs/digital_signatures.png)
+![Digitally signing messsages](../assets/images/obs/digital_signatures.png)
 
 #### Issues with this scheme
 
@@ -2449,7 +2449,7 @@ where $K_A^-(H(m))$ is the signature.
 
 On Bob's end, Bob will hash the entire message himself, decrypt the signature, and compare the hashes. If they match, all is good. 
 
-![Digitally signing messages using digests](https://www.satvikgupta.com/assets/images/obs/digital_signatures_using_digest.png)
+![Digitally signing messages using digests](../assets/images/obs/digital_signatures_using_digest.png)
 
 ### Diffie-Hellman Key Exchange
 

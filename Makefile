@@ -46,6 +46,11 @@ dev: build-full
 		sleep 2; \
 	done
 
+# Generate the notes pages from content/ (needs pandoc)
+.PHONY: notes
+notes:
+	node $(HELPERS_DIR)/notes_gen.js
+
 manifest: 
 	node helpers/manifest.js
 
@@ -60,6 +65,7 @@ help:
 	@echo "  build-full             - Build with TypeScript compilation"
 	@echo "  typescript             - Compile TypeScript only"
 	@echo "  index                  - Generate index only"
+	@echo "  notes                  - Generate the notes pages from content/ (needs pandoc)"
 	@echo "  watch                  - TypeScript watch mode"
 	@echo "  dev                    - Development mode (build with TypeScript + watch)"
 	@echo "  help                   - Show this help message" 

@@ -72,7 +72,7 @@ Ideally, $Q_t(a)$ should be as close to $q_*(a)$ as possible.
 
 A way to estimate $Q_t(a)$ is to average all the actual rewards received. This is the **sample-average** method
 
-![Estimation of $Q_t$](https://www.satvikgupta.com/assets/images/obs/rl_qt)
+![Estimation of $Q_t$](../assets/images/obs/rl_qt)
 
 $1_{predicate}$ represents a random variable that is 1 when $predicate$ is true, and 0 when it's false. 
 
@@ -172,13 +172,13 @@ $$
 
 - Expected return when starting in $s$, and following a policy $\pi$ .
 
-![State-Value Function Equation](https://www.satvikgupta.com/assets/images/obs/state-value-function.png)
+![State-Value Function Equation](../assets/images/obs/state-value-function.png)
 
 ### Action-Value Function 
 
 - Expected return when taking action $a$ in state $s$, and following policy $\pi$.
 
-![Action-Value Function Equation](https://www.satvikgupta.com/assets/images/obs/action-value-function.png)
+![Action-Value Function Equation](../assets/images/obs/action-value-function.png)
 
 ## Bellman Equations
 
@@ -256,11 +256,11 @@ Using old values to compute new values. That's it.
 - Initialize a random state-value function $v_0$. Terminal state must be given value 0.
 - Each successive approximation is obtained by the [Bellman Equation for $v_{\pi}$](#bellman-equation-state-value-fn)
 
-![Iterative Policy Evaluation](https://www.satvikgupta.com/assets/images/obs/policy-evaluation-rl.png)
+![Iterative Policy Evaluation](../assets/images/obs/policy-evaluation-rl.png)
 
 The algorithm is as follows: 
 
-![Iterative Policy Evaluation Algorithm](https://www.satvikgupta.com/assets/images/obs/policy-evaluation-algo-rl.png)
+![Iterative Policy Evaluation Algorithm](../assets/images/obs/policy-evaluation-algo-rl.png)
 
 This will always converge, given that the policy $\pi$ is proper, i.e, we can reach a terminal state from any state.
 
@@ -282,7 +282,7 @@ This is **one-step lookahead**
 
 Policy iteration consists of two steps - **Policy Evaluation**, followed by **Policy Improvement**. Both of these are done over and over again till convergence. 
 
-![Policy Iteration](https://www.satvikgupta.com/assets/images/obs/policy-iteration.png)
+![Policy Iteration](../assets/images/obs/policy-iteration.png)
 
 $E$ represent policy evaluation. $I$ represents policy improvement.
 
@@ -291,13 +291,13 @@ $E$ represent policy evaluation. $I$ represents policy improvement.
 - Combines Bellman optimality with Policy Iteration
 - Instead of summing over expectation of all actions (as we did in policy iteration),we take the max of actions. 
 
-**![Value Iteration](https://www.satvikgupta.com/assets/images/obs/image-20230924172236691.png)**
+**![Value Iteration](../assets/images/obs/image-20230924172236691.png)**
 
 - The output of this algorithm will be $v_{\pi}$, but we don't want that. We want the policy $\pi$. We will use the same $\text{arg}\max_a$ method we used in policy improvement
 
 The algorithm is given below
 
-![Value Iteration](https://www.satvikgupta.com/assets/images/obs/value-iter-algo.png)
+![Value Iteration](../assets/images/obs/value-iter-algo.png)
 
 ## Asynchronous DP
 
@@ -342,7 +342,7 @@ Asynchronous methods, such as Asynchronous Advantage Actor-Critic (A3C) and asyn
 - The value function should always be being driven towards the policy. 
 - This should occur until they both converge.
 
-![GPI](https://www.satvikgupta.com/assets/images/obs/gpi.png)
+![GPI](../assets/images/obs/gpi.png)
 
 > The evaluation and improvement processes in GPI can be viewed as both competing
 > and cooperating. They compete in the sense that they pull in opposing directions. Making
@@ -352,4 +352,4 @@ Asynchronous methods, such as Asynchronous Advantage Actor-Critic (A3C) and asyn
 > two processes interact to find a single joint solution: the optimal value function and an
 > optimal policy.
 
-![GPI](https://www.satvikgupta.com/assets/images/obs/gpi-2.png)
+![GPI](../assets/images/obs/gpi-2.png)

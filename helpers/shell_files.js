@@ -1,8 +1,8 @@
 "use strict";
 
 // Builds the file tree visitors see in the live shell's home folder (/shell),
-// from raw.json and the Markdown notes in content/. Returned as nested objects: a string is a
-// file's content, an object is a folder.
+// from raw.json and the Markdown notes in content/. Returned as nested objects: a
+// string is a file's content, an object is a folder.
 
 const fs = require("fs");
 const path = require("path");
@@ -11,10 +11,15 @@ const SITE_URL = "https://www.satvikgupta.com";
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+// The notes' image paths and Pandoc width settings only make sense on the site.
+const forShell = (markdown) => markdown
+    .replaceAll("](../assets/", `](${SITE_URL}/assets/`)
+    .replace(/\)\{width=[^}]*\}/g, ")");
+
 function readNotes(dir) {
     const folder = path.join("content", dir);
     const files = fs.readdirSync(folder).filter((file) => file.endsWith(".md")).sort();
-    return Object.fromEntries(files.map((file) => [file, fs.readFileSync(path.join(folder, file), "utf8")]));
+    return Object.fromEntries(files.map((file) => [file, forShell(fs.readFileSync(path.join(folder, file), "utf8"))]));
 }
 
 const bullets = (items) => items.map((item) => `- ${item.trim()}`).join("\n");

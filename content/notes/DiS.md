@@ -1,7 +1,9 @@
 # Distributed Systems
 
 **_These notes are by no means comprehensive or complete_**
+
 # Basic Idea
+
 Nodes on the internet are identified by IP addresses. Data is passed from one router to another, moving each packet closer to its destination, in the hope that it will ultimately be delivered.
 
 Each router must regularly be supplied with up-to-date routing tables. Individual IP addresses are grouped into prefixes. Autonomous Systems (AS) own these prefixes. Routing tables between ASes are maintained using Border Gateway Protocol (BGP).
@@ -45,7 +47,7 @@ A transit-free network is a network based only on peering. These are generally t
 - If it did, it would be providing free transit over its network to its peers.
 - Or worse, buying transit and giving it away for free to peers.
 
-![Transit and Peering Example Diagram](https://www.satvikgupta.com/assets/images/dis/transit_vs_peering.png)
+![Transit and Peering Example Diagram](../assets/images/dis/transit_vs_peering.png){width=50%}
 
 In the above represented network,
 
@@ -369,7 +371,7 @@ Consistency Protocols have the following classification:
 
   - Quorum Based
 
-![Consistency Protocols](https://www.satvikgupta.com/assets/images/dis/consistency_protocols.png)
+![Consistency Protocols](../assets/images/dis/consistency_protocols.png)
 
 ## Primary Based
 
@@ -648,7 +650,7 @@ Bob has now verified Alice's identity. But Alice hasn't verified Bob's.
 
 5. Alice sends a challenge $R_A$ to Bob. Bob must encrypt it with $K_{A,B}$ and send it back to Alice. Alice will decrypt it and verify whether it contains $R_A$.
 
-![Challenge Response Protocol](https://www.satvikgupta.com/assets/images/dis/challenge_response.png)
+![Challenge Response Protocol](../assets/images/dis/challenge_response.png)
 
 #### Reflection Attack
 
@@ -658,7 +660,7 @@ Alice has to eventually send her challenge to Bob anyway, so she can just send h
 
 Similarly, Bob can return the response to Alice's challenge, and his own challenge, in a single message.
 
-![Optimization of Challenge Response](https://www.satvikgupta.com/assets/images/dis/challenge_response_insecure.png)
+![Optimization of Challenge Response](../assets/images/dis/challenge_response_insecure.png)
 
 
 The above protocol can easily be defeated using a ***reflection attack***.
@@ -689,7 +691,7 @@ Chuck wants to pretend to be Alice, and talk to Bob. Chuck does not possess the 
 5. Bob doesn't recognize that $R_B$ is his own key, and encrypts it and sends $K_{A,B}(R_B)$ back to Chuck, with another challenge $R_{B_2}$ (Message 4)
 6. Chuck ignores the second channel, including the challenge $R_{B_2}$. He sends back $K_{A,B}(R_B)$ (received from Bob in the second channel), as a response in the first channel. (Message 5)
 
-![Reflection Attack](https://www.satvikgupta.com/assets/images/dis/reflection_attack.png)
+![Reflection Attack](../assets/images/dis/reflection_attack.png)
 
 ##### Mistakes Made
 
@@ -735,7 +737,7 @@ Alice wants to set up a secure channel with Bob. Both possess each other's publi
 4. Alice and Bob communicate further using $K_{A,B}$ for this session. Once the session ends, $K_{A,B}$ is destroyed.
 
 
-![Mutual Authentication in a Public Key Cryptosystem](https://www.satvikgupta.com/assets/images/dis/mutual_public_key_auth.png)
+![Mutual Authentication in a Public Key Cryptosystem](../assets/images/dis/mutual_public_key_auth.png)
 
 ### Digital Signatures
 
@@ -755,7 +757,7 @@ Confidentiality and Integrity needs to be maintained in secure channels.
 - Alice cannot claim she never sent the message, or sent a different message, because Bob has the signed version of $m$, and only Alice could have signed it, since only she possesses her private key.
 - Bob cannot claim Alice sent a modified message, because he would have to prove that Alice signed the modified message as well.
 
-![Digitally signing messsages](https://www.satvikgupta.com/assets/images/dis/digital_signatures.png)
+![Digitally signing messsages](../assets/images/dis/digital_signatures.png)
 
 #### Issues with this scheme
 
@@ -777,7 +779,7 @@ where $K_A^-(H(m))$ is the signature.
 
 On Bob's end, Bob will hash the entire message himself, decrypt the signature, and compare the hashes. If they match, all is good. 
 
-![Digitally signing messages using digests](https://www.satvikgupta.com/assets/images/dis/digital_signatures_using_digest.png)
+![Digitally signing messages using digests](../assets/images/dis/digital_signatures_using_digest.png)
 
 ### Diffie-Hellman Key Exchange
 
