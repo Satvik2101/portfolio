@@ -6,4 +6,5 @@ build/
 web/*.html
 web/sitemap.xml
 web/scripts/lucid-package.json
+web/scripts/shell-files.json
 .DS_Store

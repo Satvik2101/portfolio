@@ -15,6 +15,9 @@ const Success = require("../build/Success").default;
 const Year = require("../build/Year").default;
 const BookNotes = require("../build/Book-Notes").default;
 const LucidPlayground = require("../build/Lucid-Playground").default;
+const Shell = require("../build/Shell").default;
+const { ProfileLinksData } = require("../build/components/ProfileLinks");
+const { buildShellFiles } = require("./shell_files");
 
 // Configuration
 const RAW_DATA_PATH = "./raw.json";
@@ -22,6 +25,7 @@ const WEB_DIR = "./web";
 const GANALYTICS_TAG_PATH = "./ganalyticstag.txt";
 const SITEMAP_PATH = "./web/sitemap.xml";
 const LUCID_BUNDLE_PATH = "./web/scripts/lucid-package.json";
+const SHELL_FILES_PATH = "./web/scripts/shell-files.json";
 
 // Files to ignore in sitemap
 const SITEMAP_IGNORE_FILES = ['404.html', 'index.html'];
@@ -47,7 +51,8 @@ function generatePages(rawData) {
         { component: new Success(), output: "success.html" },
         { component: new Year(), output: "year.html" },
         { component: new BookNotes(), output: "book-notes.html" },
-        { component: new LucidPlayground(), output: "lucid-playground.html" }
+        { component: new LucidPlayground(), output: "lucid-playground.html" },
+        { component: new Shell(), output: "shell.html" }
     ];
 
     pages.forEach(({ component, output }) => {
@@ -203,6 +208,10 @@ function generate() {
 
         // Package Lucid for the playground
         generateLucidBundle();
+
+        // Write the files shown in the live shell
+        fs.writeFileSync(SHELL_FILES_PATH, JSON.stringify(buildShellFiles(rawData, ProfileLinksData)));
+        console.log(`Generated: ${SHELL_FILES_PATH}`);
 
         // Inject analytics
         const { tag: analyticsTag, identifier: analyticsIdentifier } = readAnalyticsTag();

@@ -1,0 +1,74 @@
+/* Loaded after styles.css, which provides the colour variables. */
+body {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    padding: 1rem;
+}
+
+header {
+    padding: 0 0 1rem;
+    text-align: left;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+header p,
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+footer {
+    padding-top: 0.75rem;
+}
+
+main {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--mode-toggle-border-color);
+    border-radius: 6px;
+    background: #1a1c1f;
+}
+
+#terminal {
+    width: 100%;
+    height: 100%;
+}
+
+#start-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    text-align: center;
+}
+
+#start-panel[hidden] {
+    display: none;
+}
+
+#start {
+    position: static;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+}
+
+#status {
+    max-width: 40rem;
+    margin: 0;
+    font-size: 0.9rem;
+}

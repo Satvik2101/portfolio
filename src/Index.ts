@@ -37,6 +37,7 @@ class Index extends Tag {
                 new AboutSection(),
                 new NavigateTo({ href: "https://www.satvikgupta.com/resume.pdf", cliText: "curl satvikgupta.com/resume.pdf -O", plainText: "Download Resume", iconClass: "fa-regular fa-file-lines", target: "_blank" }),
                 new NavigateTo({ href: "./notes", cliText: "ls ~/notes", plainText: "Read my CS notes", iconClass: "fa-solid fa-book", }),
+                new NavigateTo({ href: "./shell", cliText: "ssh satvikgupta.com", plainText: "Explore in a live Linux shell", iconClass: "fa-solid fa-terminal", }),
                 new NavigateTo({ href: "./more", cliText: "./.show-more.sh", plainText: "Cool, show me more!", iconClass: "fa-duotone fa-solid fa-link", }),
             ]),
 
