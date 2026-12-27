@@ -19,7 +19,7 @@ import AboutSection from "./sections/AboutSection";
 import { NavigateTo } from "./components/NavigateTo";
 
 class Index extends Tag {
-    constructor(rawData: { [key: string]: any }) {
+    constructor() {
         super("html", [
 
             new DefaultHeader([new PersonSchema()]),
