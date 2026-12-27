@@ -2,9 +2,6 @@ import A from "@satvik2101/lucid/tags/A";
 import Footer from "@satvik2101/lucid/tags/Footer";
 import Time from "@satvik2101/lucid/tags/Time";
 
-// Pages are generated in Node. Declared here because Node's types aren't installed.
-declare const process: { env: { [key: string]: string | undefined } };
-
 // Set by the Makefile. In CI, the deploy workflow sets COMMIT_SHA.
 const { COMMIT_SHA: commit, COMMIT_TIME: commitTime } = process.env;
 
