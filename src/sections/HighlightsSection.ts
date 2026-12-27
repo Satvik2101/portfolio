@@ -8,7 +8,7 @@ const highlights = [
         " using AWS STS (no keys to manage)"
     ],
     [
-        new A("Platform features used by 2,000+ developers a month").href("./more#workexp:~:text=2%2C000%20MAU").target("_self")
+        new A("Build Salesforce Workspaces, used by 6,000+ developers").href("./more#workexp").target("_self")
     ],
     [
         new A("Built Lucid, my own TypeScript site engine").href("./more#projects").target("_self"),

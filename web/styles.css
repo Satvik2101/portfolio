@@ -256,19 +256,9 @@ body.cli .motd.plain-mode {
     margin-bottom: 0.5rem;
 }
 
-/* The main next step looks like a button; developer mode keeps it a plain command */
-body:not(.cli) .primary-link {
-    display: inline-block;
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--link-color);
-}
-
-body:not(.cli) .primary-link:hover {
-    background-color: var(--mode-toggle-hover-background-color);
-}
-
+/* The main next step stands out by size; developer mode keeps it a plain command */
 body:not(.cli) .primary-link h2 {
-    margin: 0;
+    font-size: 1.5rem;
 }
 
 /* === Projects === */
