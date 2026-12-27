@@ -23,13 +23,13 @@ jobs:
     env:
       NODE_ENV: production
       BRANCH_NAME: ${{ github.ref_name }}
+      # Shown in the page footers. For PRs, github.sha is a temporary merge commit.
+      COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-          # For PRs, also fetch the commit behind the temporary merge commit, to read its time.
-          fetch-depth: 2
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -50,11 +50,17 @@ jobs:
             vars.AWS_ROLE_NAME }}
           aws-region: ap-south-1
 
+      - name: Look up commit time
+        # Only used in the page footers, so don't block the deploy if it fails.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COMMIT_TIME=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT_SHA" --jq .commit.committer.date)
+          echo "COMMIT_TIME=$COMMIT_TIME" >> "$GITHUB_ENV"
+
       - name: Build
         run: make all
-        env:
-          # Shown in the page footers. For PRs, github.sha is a temporary merge commit.
-          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Deploy
         run: make deploy

@@ -2,7 +2,7 @@ import A from "@satvik2101/lucid/tags/A";
 import Footer from "@satvik2101/lucid/tags/Footer";
 import Time from "@satvik2101/lucid/tags/Time";
 
-// Set by the Makefile. In CI, the deploy workflow sets COMMIT_SHA.
+// Set by the deploy workflow in CI, and by the Makefile otherwise.
 const { COMMIT_SHA: commit, COMMIT_TIME: commitTime } = process.env;
 
 /** Shows the commit and its time. Renders nothing if either isn't set. */
