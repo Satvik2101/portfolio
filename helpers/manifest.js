@@ -10,7 +10,7 @@ function walk(dir) {
         const fullPath = path.join(dir, entry.name);
         if (entry.isDirectory()) {
             walk(fullPath);
-        } else {
+        } else if (!entry.name.endsWith(".test.js")) { // tests aren't deployed
             const relPath = path.relative(root, fullPath).replace(/\\/g, "/");
             const fileBuffer = fs.readFileSync(fullPath);
             const textExtensions = /\.(html|css|js|json|txt|svg|xml|md|csv)$/i;

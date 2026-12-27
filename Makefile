@@ -51,6 +51,11 @@ dev: build-full
 notes:
 	node $(HELPERS_DIR)/notes_gen.js
 
+# Run the tests (they load the compiled pages from build/)
+.PHONY: test
+test: typescript
+	node --test src/components/SiteFooter.test.js helpers/gen.test.js .github/tests/deploy.test.js web/tests/styles.test.js
+
 manifest: 
 	node helpers/manifest.js
 
@@ -66,6 +71,7 @@ help:
 	@echo "  typescript             - Compile TypeScript only"
 	@echo "  index                  - Generate index only"
 	@echo "  notes                  - Generate the notes pages from content/"
+	@echo "  test                   - Compile TypeScript and run the tests"
 	@echo "  watch                  - TypeScript watch mode"
 	@echo "  dev                    - Development mode (build with TypeScript + watch)"
 	@echo "  help                   - Show this help message" 

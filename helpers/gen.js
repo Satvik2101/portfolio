@@ -252,5 +252,9 @@ function generate() {
     }
 }
 
-// Run the generation
-generate();
+// Run the generation, unless a test is importing this file
+if (require.main === module) {
+    generate();
+}
+
+module.exports = { getBuildInfo };
