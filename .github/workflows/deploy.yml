@@ -50,6 +50,9 @@ jobs:
 
       - name: Build
         run: make all
+        env:
+          # Shown in the page footers. For PRs, github.sha is a temporary merge commit.
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Deploy
         run: make deploy
