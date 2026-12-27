@@ -20,7 +20,7 @@ import { NavigateTo } from "./components/NavigateTo";
 import BuildFooter from "./components/BuildFooter";
 
 class Index extends Tag {
-    constructor(rawData: { [key: string]: any }) {
+    constructor() {
         super("html", [
 
             new DefaultHeader([new PersonSchema()]),

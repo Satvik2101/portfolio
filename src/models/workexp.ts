@@ -10,7 +10,7 @@ interface Workexp {
     links?: Link[];
     points: string[];
     techstack: string[];
-    excluded: boolean;
+    excluded?: boolean;
     "hue-degree": number;
 
 }

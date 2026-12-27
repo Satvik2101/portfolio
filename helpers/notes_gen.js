@@ -2,7 +2,7 @@
 
 // Generates web/notes/*.html and web/book-notes/*.html from the Markdown in
 // content/. Pandoc converts the text, and src/NotePage.ts is the page around it.
-// Runs before gen.js, which adds the pages to the sitemap and adds analytics.
+// Runs before gen.js, which adds the pages to the sitemap.
 
 const fs = require("fs");
 const path = require("path");

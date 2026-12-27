@@ -2,6 +2,7 @@ import Tag from "@satvik2101/lucid/utils/Tag";
 import EnhancedDiv from "@satvik2101/lucid/utils/EnhancedDiv";
 import SimpleAnchor from "@satvik2101/lucid/utils/SimpleAnchor";
 import { H1, Head, Header, Link, Meta, Nav, P, Script, Style, Title } from "@satvik2101/lucid";
+import analytics from "./components/Analytics";
 
 const AUTHOR = "Satvik Gupta";
 const MATHJAX_URL = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js";
@@ -34,6 +35,7 @@ class NotePage extends Tag {
                 new Style(sidebar ? BASE_STYLES : BASE_STYLES + BOOK_NOTE_STYLES),
                 new Link().rel("stylesheet").href(stylesheet),
                 sidebar ? new Script().src(MATHJAX_URL) : "",
+                ...analytics(),
             ]),
             new Tag("body", [
                 new Header([
