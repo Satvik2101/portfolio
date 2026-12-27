@@ -53,7 +53,7 @@ Visitors' code runs in sandboxed iframes. Never add `allow-same-origin` to them,
 
 `/shell` gives visitors a real Linux shell with my work, projects and notes as files. It runs entirely in the browser with [unkernel](https://github.com/pithings/unkernel): the page is `src/Shell.ts`, and `web/scripts/shell.js` boots the kernel and connects the terminal (xterm.js). Nothing is downloaded until the visitor presses Start.
 
-`gen.js` writes the files to `web/scripts/shell-files.json` (not committed), built by `helpers/shell_files.js` from raw.json and the Markdown notes in `content/`.
+`gen.js` writes the files to `web/scripts/shell-files.json` (not committed), built by `helpers/shell_files.js` from src/raw.json and the Markdown notes in `content/`.
 
 `content/` holds the Markdown source of the notes. The HTML pages are generated from the same files, see [notes_gen.js](#notes_genjs).
 
@@ -64,7 +64,9 @@ The kernel, Alpine image and xterm.js are loaded from jsDelivr at pinned version
 Contains helper scripts that do various things. 
 
 ### gen.js
-Generates the HTML files from the built JS files, builds sitemap.xml from src/, and adds Google Analytics tag (ganalyticstag.txt) to each HTML file.
+Generates the HTML files from the built JS files, the data files for the playground and live shell, and sitemap.xml, which lists every page and PDF in web/.
+
+To add a page, add it to `pages` in this file. The Google Analytics tag is in `src/components/Analytics.ts`, which `PortfolioHead` includes.
 
 ### manifest.js
 Recursively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents. This manifest is later uploaded to S3. 
@@ -73,10 +75,6 @@ When doing an update of the website, we compare the remote manifest with the loc
 ### notes_gen.js
 
 Generates the notes pages in `web/notes` and `web/book-notes` from the Markdown in `content/`. Pandoc (the `pandoc-wasm` npm package) converts the text, and `src/NotePage.ts` is the page around it. It runs as part of `make all`, and the HTML is not committed. `pandoc-wasm` is pinned to an exact version because newer Pandoc versions can change the output, so check the pages when upgrading it. The PDFs in `web/notes/pdfs` are not generated.
-
-### resetAnalytics.js
-
-Resets the Google Analytics tracking code in all the HTML files in web/. It's used mainly for development purposes.
 
 ## upload.js
 

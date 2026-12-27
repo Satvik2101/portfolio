@@ -6,6 +6,7 @@ import Script from "@satvik2101/lucid/tags/Script";
 import Link from "@satvik2101/lucid/tags/Link";
 import Style from "@satvik2101/lucid/tags/Style";
 import Div from "@satvik2101/lucid/tags/Div";
+import analytics from "./components/Analytics";
 
 class Success extends Tag {
     constructor() {
@@ -20,13 +21,7 @@ class Success extends Tag {
                 new Link().rel("preconnect").href("https://fonts.gstatic.com").crossorigin(""),
                 new Link().href("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Galada&family=Roboto+Slab:wght@100..900&display=swap").rel("stylesheet"),
                 new Title("❄️"),
-                new Script().async().src("https://www.googletagmanager.com/gtag/js?id=G-WX57KF6HY8"),
-                new Script(`
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag() { dataLayer.push(arguments); }
-                    gtag('js', new Date());
-                    gtag('config', 'G-WX57KF6HY8');
-                `)
+                ...analytics()
             ]),
             new Tag("body", [
                 new Style(`

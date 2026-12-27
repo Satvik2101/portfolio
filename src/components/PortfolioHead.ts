@@ -4,6 +4,7 @@ import Link from "@satvik2101/lucid/tags/Link";
 import Meta from "@satvik2101/lucid/tags/Meta";
 import Title from "@satvik2101/lucid/tags/Title";
 import Tag from "@satvik2101/lucid/utils/Tag";
+import analytics from "./Analytics";
 
 interface HeaderProps {
     title?: string;
@@ -49,7 +50,8 @@ class PortfolioHead extends Head {
 
             ...(stylesheets ?? []),
             ...(props.extra ?? []),
-            titleTag
+            titleTag,
+            ...analytics()
         ])
     }
 }

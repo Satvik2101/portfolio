@@ -10,9 +10,10 @@ import Br from "@satvik2101/lucid/tags/Br";
 // Import sections
 import WorkExpSection from "./sections/WorkExpSection";
 import ProjectsSection from "./sections/ProjectsSection";
+import rawData from "./raw.json";
 
 class More extends Tag {
-    constructor(rawData: { [key: string]: any }) {
+    constructor() {
         super("html", [
 
             new DefaultHeader(),
@@ -23,7 +24,7 @@ class More extends Tag {
                 ]),
                 new H1("Satvik Gupta"),
                 new WorkExpSection(rawData.workexp),
-                new ProjectsSection([...rawData.projects]),
+                new ProjectsSection(rawData.projects),
 
             ]),
             new Br(),

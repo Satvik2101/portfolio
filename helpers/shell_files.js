@@ -1,11 +1,13 @@
 "use strict";
 
 // Builds the file tree visitors see in the live shell's home folder (/shell),
-// from raw.json and the Markdown notes in content/. Returned as nested objects: a
+// from src/raw.json and the Markdown notes in content/. Returned as nested objects: a
 // string is a file's content, an object is a folder.
 
 const fs = require("fs");
 const path = require("path");
+const rawData = require("../build/raw.json");
+const { ProfileLinksData } = require("../build/components/ProfileLinks");
 
 const SITE_URL = "https://www.satvikgupta.com";
 
@@ -42,7 +44,7 @@ function projectFile(project) {
         + section("Links", links(project.links || []));
 }
 
-function buildShellFiles(rawData, profileLinks) {
+function buildShellFiles() {
     // Numbered so that ls lists the most recent job first.
     const work = Object.fromEntries(rawData.workexp.map((job, i) =>
         [`${i + 1}-${slug(`${job.company.split(",")[0]} ${job.role}`)}.md`, workFile(job)]));
@@ -64,7 +66,7 @@ Software Engineer at Salesforce, building cloud dev environments on Kubernetes a
 This is a real Linux kernel running in your browser tab, so nothing you do here
 can break anything. Changes are gone when you close the tab.
 `,
-        "links.md": links([{ name: "Website", url: SITE_URL }, ...profileLinks.map(({ name, href }) => ({ name, url: href }))]) + "\n",
+        "links.md": links([{ name: "Website", url: SITE_URL }, ...ProfileLinksData.map(({ name, href }) => ({ name, url: href }))]) + "\n",
         work,
         projects,
         notes: { ...readNotes("notes"), "pdfs.md": links(pdfs.map((file) => ({ name: file, url: `${SITE_URL}/notes/pdfs/${file}` }))) + "\n" },
