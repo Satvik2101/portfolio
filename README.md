@@ -68,6 +68,8 @@ Generates the HTML files from the built JS files, the data files for the playgro
 
 To add a page, add it to `pages` in this file. The Google Analytics tag is in `src/components/Analytics.ts`, which `PortfolioHead` includes.
 
+Some pages show the commit ID and commit time in their footer (`src/components/BuildFooter.ts`). They come from `COMMIT_SHA` and `COMMIT_TIME`, which the Makefile reads from git unless they are already set. Without them, the footer is left out.
+
 ### manifest.js
 Recursively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents. This manifest is later uploaded to S3. 
 When doing an update of the website, we compare the remote manifest with the locally generated one to figure out which files need to be added, updated (and hence have their Cloudfront caches invalidated), or deleted.

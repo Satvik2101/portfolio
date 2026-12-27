@@ -3,6 +3,7 @@ import Header from "@satvik2101/lucid/tags/Header"
 
 import Tag from "@satvik2101/lucid/utils/Tag";
 import { DefaultHeader } from "./components/PortfolioHead";
+import BuildFooter from "./components/BuildFooter";
 import Button from "@satvik2101/lucid/tags/Button";
 import H1 from "@satvik2101/lucid/tags/H1";
 import Br from "@satvik2101/lucid/tags/Br";
@@ -25,6 +26,7 @@ class More extends Tag {
                 new H1("Satvik Gupta"),
                 new WorkExpSection(rawData.workexp),
                 new ProjectsSection(rawData.projects),
+                new BuildFooter(),
 
             ]),
             new Br(),
