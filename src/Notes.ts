@@ -2,7 +2,7 @@ import Tag from "@satvik2101/lucid/utils/Tag";
 import Ul from "@satvik2101/lucid/tags/Ul";
 import Li from "@satvik2101/lucid/tags/Li"
 import { DefaultHeader, PortfolioHead } from "./components/PortfolioHead";
-import { BuildFooter, BuildInfo } from "./components/BuildFooter";
+import BuildFooter from "./components/BuildFooter";
 
 
 import H1 from "@satvik2101/lucid/tags/H1";
@@ -16,7 +16,7 @@ const notes = [
 ]
 
 class Notes extends Tag {
-    constructor(buildInfo: BuildInfo) {
+    constructor() {
         super("html", [
 
             new PortfolioHead({
@@ -40,7 +40,7 @@ class Notes extends Tag {
                         new SimpleAnchor({ href: `/notes/${note.url}`, linkText: note.name })
                     ))
                 ),
-                new BuildFooter(buildInfo)
+                new BuildFooter()
 
             ])
         ], { lang: "en", ontouchmove: "" })

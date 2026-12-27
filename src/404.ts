@@ -1,6 +1,6 @@
 import Tag from "@satvik2101/lucid/utils/Tag";
 import { DefaultHeader } from "./components/PortfolioHead";
-import { BuildFooter, BuildInfo } from "./components/BuildFooter";
+import BuildFooter from "./components/BuildFooter";
 import H1 from "@satvik2101/lucid/tags/H1";
 import P from "@satvik2101/lucid/tags/P";
 import A from "@satvik2101/lucid/tags/A";
@@ -8,7 +8,7 @@ import Img from "@satvik2101/lucid/tags/Img";
 import Style from "@satvik2101/lucid/tags/Style";
 
 class Error404 extends Tag {
-    constructor(buildInfo: BuildInfo) {
+    constructor() {
         super("html", [
 
             new DefaultHeader(),
@@ -32,7 +32,7 @@ class Error404 extends Tag {
                     new A("home.").href("https://www.satvikgupta.com"),
                     " "
                 ]),
-                new BuildFooter(buildInfo)
+                new BuildFooter()
 
             ]),
 

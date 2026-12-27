@@ -17,10 +17,10 @@ import AboutSection from "./sections/AboutSection";
 
 // Import navigation
 import { NavigateTo } from "./components/NavigateTo";
-import { BuildFooter, BuildInfo } from "./components/BuildFooter";
+import BuildFooter from "./components/BuildFooter";
 
 class Index extends Tag {
-    constructor(rawData: { [key: string]: any }, buildInfo: BuildInfo) {
+    constructor(rawData: { [key: string]: any }) {
         super("html", [
 
             new DefaultHeader([new PersonSchema()]),
@@ -40,7 +40,7 @@ class Index extends Tag {
                 new NavigateTo({ href: "./notes", cliText: "ls ~/notes", plainText: "Read my CS notes", iconClass: "fa-solid fa-book", }),
                 new NavigateTo({ href: "./shell", cliText: "ssh satvikgupta.com", plainText: "Explore in a live Linux shell", iconClass: "fa-solid fa-terminal", }),
                 new NavigateTo({ href: "./more", cliText: "./.show-more.sh", plainText: "Cool, show me more!", iconClass: "fa-duotone fa-solid fa-link", }),
-                new BuildFooter(buildInfo),
+                new BuildFooter(),
             ]),
 
             new Br(),

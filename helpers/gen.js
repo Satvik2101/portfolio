@@ -2,7 +2,6 @@
 
 const fs = require("fs");
 const path = require("path");
-const { execSync } = require("child_process");
 
 // Import TypeScript compiled classes
 const Index = require("../build/Index").default;
@@ -38,30 +37,20 @@ function readRawData() {
 }
 
 /**
- * Commit and time shown in the page footers. CI sets COMMIT_SHA, because for
- * pull requests it checks out a temporary merge commit.
- */
-function getBuildInfo() {
-    const commit = process.env.COMMIT_SHA || execSync("git rev-parse HEAD", { encoding: "utf8" }).trim();
-    return { commit, deployedAt: new Date() };
-}
-
-/**
  * Generate HTML pages from TypeScript components
  */
 function generatePages(rawData) {
-    const buildInfo = getBuildInfo();
     const pages = [
-        { component: new Index(rawData, buildInfo), output: "index.html" },
-        { component: new More(rawData, buildInfo), output: "more.html" },
-        { component: new Notes(buildInfo), output: "notes.html" },
-        { component: new Error404(buildInfo), output: "404.html" },
+        { component: new Index(rawData), output: "index.html" },
+        { component: new More(rawData), output: "more.html" },
+        { component: new Notes(), output: "notes.html" },
+        { component: new Error404(), output: "404.html" },
         { component: new TimeTable(), output: "time-table.html" },
         { component: new Conway(), output: "conway.html" },
         { component: new Login(), output: "login.html" },
         { component: new Success(), output: "success.html" },
         { component: new Year(), output: "year.html" },
-        { component: new BookNotes(buildInfo), output: "book-notes.html" },
+        { component: new BookNotes(), output: "book-notes.html" },
         { component: new LucidPlayground(), output: "lucid-playground.html" },
         { component: new Shell(), output: "shell.html" }
     ];

@@ -5,6 +5,10 @@ TS_CONFIG = ./tsconfig.json
 WEB_DIR = ./web
 HELPERS_DIR = ./helpers
 
+# Shown in the page footers. CI sets this itself.
+COMMIT_SHA ?= $(shell git rev-parse HEAD)
+export COMMIT_SHA
+
 # Default target
 .PHONY: all
 all: build-full

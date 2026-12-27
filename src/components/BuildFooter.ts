@@ -2,25 +2,28 @@ import A from "@satvik2101/lucid/tags/A";
 import Footer from "@satvik2101/lucid/tags/Footer";
 import Time from "@satvik2101/lucid/tags/Time";
 
-interface BuildInfo {
-    commit: string;
-    deployedAt: Date;
-}
+// Pages are generated in Node. Declared here because Node's types aren't installed.
+declare const process: { env: { [key: string]: string | undefined } };
 
-/** Shows which commit the page was built from, and when it was deployed. */
+// Set by the Makefile, or by the deploy workflow in CI.
+const commit = process.env.COMMIT_SHA;
+// Read once, so that every page shows the same time.
+const deployedAt = new Date().toISOString();
+
+/** Shows the commit and deploy time. Renders nothing if COMMIT_SHA isn't set. */
 class BuildFooter extends Footer {
-    constructor({ commit, deployedAt }: BuildInfo) {
-        const iso = deployedAt.toISOString();
+    toString(): string {
+        if (!commit) return "";
 
-        super([
+        this.class("build-footer").populate([
             "Commit ",
             new A(commit.slice(0, 7)).href(`https://github.com/Satvik2101/portfolio/commit/${commit}`),
             " · Deployed ",
             // e.g. 2026-01-31 09:30 UTC
-            new Time(`${iso.slice(0, 16).replace("T", " ")} UTC`).datetime(iso)
+            new Time(`${deployedAt.slice(0, 16).replace("T", " ")} UTC`).datetime(deployedAt)
         ]);
-        this.class("build-footer");
+        return super.toString();
     }
 }
 
-export { BuildFooter, BuildInfo };
+export default BuildFooter;
