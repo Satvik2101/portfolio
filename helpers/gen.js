@@ -17,6 +17,7 @@ const Year = require("../build/Year").default;
 const BookNotes = require("../build/Book-Notes").default;
 const LucidPlayground = require("../build/Lucid-Playground").default;
 const Shell = require("../build/Shell").default;
+const SiteFooter = require("../build/components/SiteFooter").default;
 const { ProfileLinksData } = require("../build/components/ProfileLinks");
 const { buildShellFiles } = require("./shell_files");
 
@@ -62,18 +63,18 @@ function getBuildInfo() {
 /**
  * Generate HTML pages from TypeScript components
  */
-function generatePages(rawData, buildInfo) {
+function generatePages(rawData) {
     const pages = [
-        { component: new Index(rawData, buildInfo), output: "index.html" },
-        { component: new More(rawData, buildInfo), output: "more.html" },
-        { component: new Notes(buildInfo), output: "notes.html" },
-        { component: new Error404(buildInfo), output: "404.html" },
+        { component: new Index(rawData), output: "index.html" },
+        { component: new More(rawData), output: "more.html" },
+        { component: new Notes(), output: "notes.html" },
+        { component: new Error404(), output: "404.html" },
         { component: new TimeTable(), output: "time-table.html" },
         { component: new Conway(), output: "conway.html" },
         { component: new Login(), output: "login.html" },
         { component: new Success(), output: "success.html" },
         { component: new Year(), output: "year.html" },
-        { component: new BookNotes(buildInfo), output: "book-notes.html" },
+        { component: new BookNotes(), output: "book-notes.html" },
         { component: new LucidPlayground(), output: "lucid-playground.html" },
         { component: new Shell(), output: "shell.html" }
     ];
@@ -226,8 +227,11 @@ function generate() {
         // Read raw data
         const rawData = readRawData();
 
+        // Set the commit and time shown in the site footer
+        SiteFooter.buildInfo = getBuildInfo();
+
         // Generate HTML pages from TypeScript
-        generatePages(rawData, getBuildInfo());
+        generatePages(rawData);
 
         // Package Lucid for the playground
         generateLucidBundle();

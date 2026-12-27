@@ -16,13 +16,23 @@ const buildInfo = { commit: SHA, deployedAt: new Date("2026-09-06T04:05:00Z") };
 const DEPLOYED = 'Deployed <time datetime="2026-09-06T04:05:00.000Z">6 Sep 2026, 04:05 UTC</time>';
 const FOOTER = `<footer class="site-footer">Commit <a href="https://github.com/Satvik2101/portfolio/commit/${SHA}">0123456</a> · ${DEPLOYED}</footer>`;
 
+// Every test starts from the same build info.
+test.beforeEach(() => {
+    SiteFooter.buildInfo = buildInfo;
+});
+
 test("links the short commit ID and shows the deploy time", () => {
-    assert.equal(new SiteFooter(buildInfo).toString(), FOOTER);
+    assert.equal(new SiteFooter().toString(), FOOTER);
 });
 
 test("omits the commit when it is unknown", () => {
-    const html = new SiteFooter({ ...buildInfo, commit: "" }).toString();
-    assert.equal(html, `<footer class="site-footer">${DEPLOYED}</footer>`);
+    SiteFooter.buildInfo = { ...buildInfo, commit: "" };
+    assert.equal(new SiteFooter().toString(), `<footer class="site-footer">${DEPLOYED}</footer>`);
+});
+
+test("fails when the build info was never set", () => {
+    SiteFooter.buildInfo = undefined;
+    assert.throws(() => new SiteFooter(), /Set SiteFooter\.buildInfo/);
 });
 
 test("shows UTC whatever the local timezone", (t) => {
@@ -36,15 +46,16 @@ test("shows UTC whatever the local timezone", (t) => {
     // Already 1 January 2027 in Kolkata.
     const deployedAt = new Date("2026-12-31T23:30:00Z");
     assert.equal(deployedAt.getFullYear(), 2027, "the timezone change took effect");
-    assert.match(new SiteFooter({ commit: "", deployedAt }).toString(), />31 Dec 2026, 23:30 UTC</);
+    SiteFooter.buildInfo = { commit: "", deployedAt };
+    assert.match(new SiteFooter().toString(), />31 Dec 2026, 23:30 UTC</);
 });
 
 const pages = {
-    "Index": [rawData, buildInfo],
-    "More": [rawData, buildInfo],
-    "Notes": [buildInfo],
-    "Book-Notes": [buildInfo],
-    "404": [buildInfo],
+    "Index": [rawData],
+    "More": [rawData],
+    "Notes": [],
+    "Book-Notes": [],
+    "404": [],
 };
 
 for (const [name, args] of Object.entries(pages)) {

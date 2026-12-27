@@ -3,7 +3,7 @@ import Header from "@satvik2101/lucid/tags/Header"
 
 import Tag from "@satvik2101/lucid/utils/Tag";
 import { DefaultHeader } from "./components/PortfolioHead";
-import SiteFooter, { BuildInfo } from "./components/SiteFooter";
+import SiteFooter from "./components/SiteFooter";
 import Button from "@satvik2101/lucid/tags/Button";
 import H1 from "@satvik2101/lucid/tags/H1";
 import Br from "@satvik2101/lucid/tags/Br";
@@ -13,7 +13,7 @@ import WorkExpSection from "./sections/WorkExpSection";
 import ProjectsSection from "./sections/ProjectsSection";
 
 class More extends Tag {
-    constructor(rawData: { [key: string]: any }, buildInfo: BuildInfo) {
+    constructor(rawData: { [key: string]: any }) {
         super("html", [
 
             new DefaultHeader(),
@@ -25,7 +25,7 @@ class More extends Tag {
                 new H1("Satvik Gupta"),
                 new WorkExpSection(rawData.workexp),
                 new ProjectsSection([...rawData.projects]),
-                new SiteFooter(buildInfo)
+                new SiteFooter()
 
             ]),
             new Br(),

@@ -18,7 +18,14 @@ function formatUtc(date: Date): string {
 }
 
 class SiteFooter extends Footer {
-    constructor({ commit, deployedAt }: BuildInfo) {
+    // helpers/gen.js sets this once, before rendering any page.
+    static buildInfo: BuildInfo;
+
+    constructor() {
+        if (!SiteFooter.buildInfo) {
+            throw new Error("Set SiteFooter.buildInfo before rendering a page");
+        }
+        const { commit, deployedAt } = SiteFooter.buildInfo;
         super([
             ...(commit ? [
                 "Commit ",
