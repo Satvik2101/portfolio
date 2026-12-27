@@ -28,6 +28,8 @@ class ProfileLinkButton extends Tag {
 
     private static anchor(props: ProfileLinkData, linkText: string): SimpleAnchor {
         const anchor = new SimpleAnchor({ href: props.href, linkText });
+        // The site opens links in a new tab, which would leave a blank one behind for mailto.
+        if (props.href.startsWith("mailto:")) anchor.target("_self");
         return props.isProfile ? anchor.rel("me") : anchor;
     }
 }
@@ -49,6 +51,11 @@ const ProfileLinksData: ProfileLinkData[] = [
         href: "https://www.satvikgupta.com/resume.pdf",
         shortName: "resume",
         name: "Resume",
+    },
+    {
+        href: "mailto:me@satvikgupta.com",
+        shortName: "email",
+        name: "Email",
     }
 ]
 
