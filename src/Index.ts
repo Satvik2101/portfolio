@@ -37,7 +37,7 @@ class Index extends Tag {
                 new HeroSection(),
                 new MotdSection(),
                 new HighlightsSection(),
-                new NavigateTo({ href: "./more", cliText: "./.show-more.sh", plainText: "See my work & projects →", iconClass: "fa-solid fa-briefcase" }).class("primary-link"),
+                new NavigateTo({ href: "./more", cliText: "./.show-more.sh", plainText: "See my work & projects →", iconClass: "fa-solid fa-briefcase" }),
                 new NavigateTo({ href: "./notes", cliText: "ls ~/notes", plainText: "Read my CS notes", iconClass: "fa-solid fa-book" }),
                 new ThingsToTry(),
                 new BuildFooter(),

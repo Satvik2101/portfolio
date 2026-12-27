@@ -256,11 +256,6 @@ body.cli .motd.plain-mode {
     margin-bottom: 0.5rem;
 }
 
-/* The main next step stands out by size; developer mode keeps it a plain command */
-body:not(.cli) .primary-link h2 {
-    font-size: 1.5rem;
-}
-
 /* === Projects === */
 .cli-project {
     margin-bottom: 2rem;
