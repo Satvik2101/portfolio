@@ -5,9 +5,10 @@ TS_CONFIG = ./tsconfig.json
 WEB_DIR = ./web
 HELPERS_DIR = ./helpers
 
-# Shown in the page footers. CI sets this itself.
+# Shown in the page footers. CI sets COMMIT_SHA itself.
 COMMIT_SHA ?= $(shell git rev-parse HEAD)
-export COMMIT_SHA
+COMMIT_TIME ?= $(shell git show -s --format=%cI $(COMMIT_SHA))
+export COMMIT_SHA COMMIT_TIME
 
 # Default target
 .PHONY: all

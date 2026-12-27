@@ -66,7 +66,7 @@ Contains helper scripts that do various things.
 ### gen.js
 Generates the HTML files from the built JS files, builds sitemap.xml from src/, and adds Google Analytics tag (ganalyticstag.txt) to each HTML file.
 
-Some pages show the commit ID and build time in their footer (`src/components/BuildFooter.ts`). The commit comes from `COMMIT_SHA`, which the Makefile sets to the current commit unless it is already set, as in CI. Without it, the footer is left out. The build time is shown as the deploy time, since CI deploys right after building.
+Some pages show the commit ID and commit time in their footer (`src/components/BuildFooter.ts`). They come from `COMMIT_SHA` and `COMMIT_TIME`, which the Makefile reads from git unless they are already set. Without them, the footer is left out.
 
 ### manifest.js
 Recursively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents. This manifest is later uploaded to S3. 
