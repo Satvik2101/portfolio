@@ -340,3 +340,11 @@ body:not(.cli) .primary-link h2 {
 .workexp-show-all-button:hover {
     background-color: var(--mode-toggle-hover-background-color);
 }
+
+/* === Build footer === */
+.build-footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--motd-color);
+}

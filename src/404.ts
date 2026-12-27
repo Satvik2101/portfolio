@@ -1,5 +1,6 @@
 import Tag from "@satvik2101/lucid/utils/Tag";
 import { DefaultHeader } from "./components/PortfolioHead";
+import BuildFooter from "./components/BuildFooter";
 import H1 from "@satvik2101/lucid/tags/H1";
 import P from "@satvik2101/lucid/tags/P";
 import A from "@satvik2101/lucid/tags/A";
@@ -30,7 +31,8 @@ class Error404 extends Tag {
                     "Or you could just head back ",
                     new A("home.").href("https://www.satvikgupta.com"),
                     " "
-                ])
+                ]),
+                new BuildFooter()
 
             ]),
 
