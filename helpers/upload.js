@@ -4,6 +4,7 @@ const { S3Client, GetObjectCommand, PutObjectCommand, DeleteObjectsCommand } = r
 const { CloudFrontClient, CreateInvalidationCommand } = require("@aws-sdk/client-cloudfront");
 const { readFile } = require("fs/promises");
 const path = require("path");
+const { getCacheControl } = require("./cache_control");
 
 // Configuration
 const BUCKET = process.env.S3_BUCKET;
@@ -121,19 +122,6 @@ function getContentType(file) {
 }
 
 /**
- * Cache-Control for a file. Filenames aren't content-hashed, so nothing is
- * immutable: pages/scripts/styles are revalidated on each request, while
- * static assets may be cached for a day (changed ones are invalidated in
- * CloudFront; browsers pick them up within the max-age).
- */
-function getCacheControl(file) {
-    if (file.startsWith("assets/")) {
-        return "public, max-age=86400";
-    }
-    return "public, max-age=0, must-revalidate";
-}
-
-/**
  * Convert file path to S3 key (remove .html extension)
  */
 function getS3Key(file) {
@@ -184,15 +172,18 @@ async function uploadToS3(compareResults) {
     if (toDelete.length > 0) {
         await deleteFromS3(toDelete);
     }
+}
 
-    // Only publish the manifest if everything succeeded; otherwise the next
-    // run would think the failed files are already deployed.
+/**
+ * Upload the manifest. Runs last, and only if everything succeeded: otherwise
+ * the next run would think the failed files are already deployed.
+ */
+async function uploadManifest() {
     if (failed) {
         console.error("Skipping manifest upload because of earlier failures.");
         return;
     }
 
-    // Upload the manifest file
     try {
         const manifestCommand = new PutObjectCommand({
             Bucket: BUCKET,
@@ -261,6 +252,9 @@ function getInvalidationPaths(file) {
  * (new ones may have a cached 404; deleted ones would otherwise keep being served).
  */
 async function invalidateChangedFiles(compareResults) {
+    // CloudFront doesn't keep PR previews, see cache_control.js.
+    if (DEPLOY_PREFIX) return;
+
     const files = [
         ...compareResults.upload.changed,
         ...compareResults.upload.new,
@@ -273,9 +267,9 @@ async function invalidateChangedFiles(compareResults) {
     }
 
     let paths = [...new Set(files.flatMap(getInvalidationPaths))];
-    // CloudFront allows at most 3000 paths per invalidation request.
-    if (paths.length > 3000) {
-        paths = [DEPLOY_PREFIX ? `/${DEPLOY_PREFIX}/*` : "/*"];
+    // Each path counts towards the 1000 free ones a month, but a wildcard is one.
+    if (paths.length > 50) {
+        paths = ["/*"];
     }
     console.log("Invalidating paths:", paths);
 
@@ -311,6 +305,7 @@ async function upload() {
         const compareResults = await compareManifests();
         await uploadToS3(compareResults);
         await invalidateChangedFiles(compareResults);
+        await uploadManifest();
 
         if (failed) {
             console.error("Upload process finished with errors.");

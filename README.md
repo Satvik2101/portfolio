@@ -71,7 +71,7 @@ To add a page, add it to `pages` in this file. Link to our own pages with relati
 Some pages show the commit ID and commit time in their footer (`src/components/BuildFooter.ts`). They come from `COMMIT_SHA` and `COMMIT_TIME`, which the Makefile reads from git unless they are already set. Without them, the footer is left out.
 
 ### manifest.js
-Recursively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents. This manifest is later uploaded to S3. 
+Recursively goes through all the files in web/ and creates a manifest.json that has each file and a hash of it's contents and its cache rule (from `cache_control.js`). This manifest is later uploaded to S3. 
 When doing an update of the website, we compare the remote manifest with the locally generated one to figure out which files need to be added, updated (and hence have their Cloudfront caches invalidated), or deleted.
 
 ### notes_gen.js
