@@ -66,15 +66,15 @@ function validateEnvironment() {
 /**
  * Get remote manifest from S3
  */
-async function getRemoteManifest(key = MANIFEST_KEY) {
+async function getRemoteManifest() {
     try {
-        const command = new GetObjectCommand({ Bucket: BUCKET, Key: key });
+        const command = new GetObjectCommand({ Bucket: BUCKET, Key: MANIFEST_KEY });
         const { Body } = await s3.send(command);
         const bytes = await Body.transformToByteArray();
         return JSON.parse(Buffer.from(bytes).toString("utf-8"));
     } catch (error) {
         if (error.name === "NoSuchKey" || error.$metadata?.httpStatusCode === 404) {
-            console.warn(`Remote manifest not found (key: ${key}) — returning empty object.`);
+            console.warn(`Remote manifest not found (key: ${MANIFEST_KEY}) — returning empty object.`);
             return {};
         }
         console.error("Failed to get remote manifest:", error);
@@ -89,24 +89,14 @@ async function compareManifests() {
     const local = JSON.parse(await readFile(LOCAL_MANIFEST_PATH, "utf-8"));
     const remote = await getRemoteManifest();
 
-    // For PRs, compare built files against main's manifest.
-    const main = DEPLOY_PREFIX
-        ? await getRemoteManifest("manifest.json")
-        : remote;
-
     const upload = { new: [], changed: [] };
     const toDelete = [];
     const keep = [];
-    const reusedAssets = [];
 
     for (const [file, hash] of Object.entries(local)) {
-        if (DEPLOY_PREFIX && file.startsWith("assets/") && main[file] === hash) {
-            reusedAssets.push(file);
-        } else if (!(file in remote)) {
+        if (!(file in remote)) {
             upload.new.push(file);
-        } else if (remote[file] !== hash || (DEPLOY_PREFIX && /\.(html|css)$/.test(file))) {
-            // PR pages are always uploaded again: which assets they take from
-            // the main deployment can change even if the page itself doesn't.
+        } else if (remote[file] !== hash) {
             upload.changed.push(file);
         } else {
             keep.push(file);
@@ -119,7 +109,7 @@ async function compareManifests() {
         }
     }
 
-    return { upload, delete: toDelete, keep, reusedAssets };
+    return { upload, delete: toDelete, keep };
 }
 
 /**
@@ -155,30 +145,14 @@ function getS3Key(file) {
  * Upload files to S3
  */
 async function uploadToS3(compareResults) {
-    const { upload, delete: toDelete, reusedAssets } = compareResults;
+    const { upload, delete: toDelete } = compareResults;
     console.log("Upload plan:", compareResults);
 
     const filesToUpload = [...upload.new, ...upload.changed];
 
     for (const file of filesToUpload) {
         const filePath = path.join(LOCAL_ROOT, file);
-        let body = await readFile(filePath);
-
-        // Point references to unchanged assets at their main-deployment objects.
-        if (DEPLOY_PREFIX && reusedAssets.length > 0 &&
-            /\.(html|css)$/.test(file)) {
-            let content = body.toString("utf-8");
-
-            for (const asset of reusedAssets) {
-                const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                content = content.replace(
-                    new RegExp(`(["'(])(?:\\.{1,2}\\/)*${escaped.replace(/\//g, "\\/")}(?=["')?#])`, "g"),
-                    `$1/${asset}`
-                );
-            }
-
-            body = content;
-        }
+        const body = await readFile(filePath);
 
         const keys = [getS3Key(file)];
         // CloudFront only serves index for "/" at the root of the site, so
@@ -218,14 +192,12 @@ async function uploadToS3(compareResults) {
         return;
     }
 
-    // Upload the manifest file, without the assets that weren't uploaded
+    // Upload the manifest file
     try {
-        const manifest = JSON.parse(await readFile(LOCAL_MANIFEST_PATH, "utf-8"));
-        for (const asset of reusedAssets) delete manifest[asset];
         const manifestCommand = new PutObjectCommand({
             Bucket: BUCKET,
             Key: MANIFEST_KEY,
-            Body: JSON.stringify(manifest, null, 2),
+            Body: await readFile(LOCAL_MANIFEST_PATH),
             ContentType: "application/json",
             CacheControl: "no-store",
         });

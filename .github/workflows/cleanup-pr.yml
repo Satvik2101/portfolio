@@ -16,7 +16,6 @@ concurrency:
 
 jobs:
   cleanup:
-    if: github.event.pull_request.merged
     runs-on: ubuntu-latest
 
     # Previews only exist in staging. Don't derive this from github.ref, which
