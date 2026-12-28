@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { getCacheControl } = require("./cache_control");
 
 const root = "web";
 const manifest = {};
@@ -13,13 +14,15 @@ function walk(dir) {
         } else {
             const relPath = path.relative(root, fullPath).replace(/\\/g, "/");
             const fileBuffer = fs.readFileSync(fullPath);
+            // Includes the cache rule, so that files are uploaded again when it changes.
+            const hash = crypto.createHash("sha256").update(getCacheControl(relPath));
             const textExtensions = /\.(html|css|js|json|txt|svg|xml|md|csv)$/i;
 
             if (textExtensions.test(relPath)) {
                 const content = fileBuffer.toString("utf8").replace(/\r\n/g, "\n");
-                manifest[relPath] = crypto.createHash("sha256").update(content).digest("hex");
+                manifest[relPath] = hash.update(content).digest("hex");
             } else {
-                manifest[relPath] = crypto.createHash("sha256").update(fileBuffer).digest("hex");
+                manifest[relPath] = hash.update(fileBuffer).digest("hex");
             }
 
         }
