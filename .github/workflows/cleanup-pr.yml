@@ -37,9 +37,3 @@ jobs:
       # The trailing slash matters: without it, PR-4 would also match PR-42.
       - name: Delete preview files from S3
         run: aws s3 rm "s3://${{ vars.S3_BUCKET }}/$PREFIX/" --recursive
-
-      - name: Invalidate CloudFront
-        run: >
-          aws cloudfront create-invalidation
-          --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}"
-          --paths "/$PREFIX/*"
