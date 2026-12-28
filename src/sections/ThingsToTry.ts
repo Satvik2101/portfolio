@@ -1,25 +1,22 @@
-import { A, P, Span, Tag } from "@satvik2101/lucid";
-
-class TryLink extends A {
-    constructor(href: string, cliText: string, plainText: string) {
-        super([
-            new Span(cliText).class("cli-mode"),
-            new Span(plainText).class("plain-mode")
-        ]);
-        this.href(href).target("_self");
-    }
-}
+import { EnhancedDiv, P, SimpleAnchor, Tag } from "@satvik2101/lucid";
 
 class ThingsToTry extends Tag {
     constructor() {
         super("section", [
             new P([
-                new Span("# things to try: ").class("cli-mode"),
-                new Span("Things to try: ").class("plain-mode"),
-                new TryLink("./shell", "ssh satvikgupta.com", "Live Linux shell"),
+                "Things to try: ",
+                new SimpleAnchor({ href: "./shell", linkText: "Live Linux shell" }).target("_self"),
                 " · ",
-                new TryLink("./lucid-playground", "./lucid-playground", "Lucid playground")
-            ])
+                new SimpleAnchor({ href: "./lucid-playground", linkText: "Lucid playground" }).target("_self")
+            ]).class("plain-mode"),
+            new EnhancedDiv({
+                class: "cli-mode",
+                children: [
+                    new P("# things to try"),
+                    new P(new SimpleAnchor({ href: "./shell", linkText: "~$ ssh satvikgupta.com" }).target("_self")),
+                    new P(new SimpleAnchor({ href: "./lucid-playground", linkText: "~$ ./lucid-playground" }).target("_self"))
+                ]
+            })
         ], { id: "things-to-try" });
     }
 }
