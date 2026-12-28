@@ -92,6 +92,8 @@ The CI/CD flow assumes an AWS role with web identity. This role has access to ma
 
 For changes merged to the `staging` branch, they're deployed to a separate S3 bucket, which can be viewed at dev.satvikgupta.com. This bucket has a separate CF distribution. A different IAM role is used which doesn't have access to the prod bucket. 
 
+Pull requests are deployed to the staging bucket too, under a `PR-<number>/` prefix. When a PR is merged, `cleanup-pr.yml` deletes that prefix.
+
 For other branches, the action can be triggered manually from the GH UI. All such actions will push to staging and not to prod.
 
 ## TODO
