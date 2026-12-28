@@ -171,7 +171,7 @@ async function uploadToS3(compareResults) {
             for (const asset of reusedAssets) {
                 const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
                 content = content.replace(
-                    new RegExp(`(["'(])(?:\\.\\/)?${escaped.replace(/\//g, "\\/")}(?=["')?#])`, "g"),
+                    new RegExp(`(["'(])(?:\\.{1,2}\\/)*${escaped.replace(/\//g, "\\/")}(?=["')?#])`, "g"),
                     `$1/${asset}`
                 );
             }
