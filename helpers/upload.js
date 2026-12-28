@@ -3,7 +3,6 @@
 const { S3Client, GetObjectCommand, PutObjectCommand, DeleteObjectsCommand } = require("@aws-sdk/client-s3");
 const { CloudFrontClient, CreateInvalidationCommand } = require("@aws-sdk/client-cloudfront");
 const { readFile } = require("fs/promises");
-const fs = require("fs");
 const path = require("path");
 
 // Configuration
