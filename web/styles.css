@@ -246,6 +246,16 @@ body.cli .motd.plain-mode {
     color: var(--motd-color);
 }
 
+/* === Homepage === */
+.highlights {
+    list-style-type: disc;
+    padding-left: 2ch;
+}
+
+.highlights li {
+    margin-bottom: 0.5rem;
+}
+
 /* === Projects === */
 .cli-project {
     margin-bottom: 2rem;

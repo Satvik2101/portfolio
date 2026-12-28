@@ -61,7 +61,7 @@ Software Engineer at Salesforce, building cloud dev environments on Kubernetes a
 - projects/     things I've built
 - notes/        my CS notes
 - book-notes/   notes on books I've read
-- links.md      GitHub, LinkedIn, resume
+- links.md      GitHub, LinkedIn, resume, email
 
 This is a real Linux kernel running in your browser tab, so nothing you do here
 can break anything. Changes are gone when you close the tab.

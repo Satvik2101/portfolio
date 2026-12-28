@@ -1,5 +1,4 @@
 import P from "@satvik2101/lucid/tags/P";
-import Br from "@satvik2101/lucid/tags/Br";
 import Span from "@satvik2101/lucid/tags/Span";
 import Tag from "@satvik2101/lucid/utils/Tag";
 import { AdaptiveHeading } from "../components/AdaptiveHeading";
@@ -9,9 +8,7 @@ class HeroSection extends Tag {
         super("section", [
             new AdaptiveHeading("whoami", "Who am I?"),
             new P([
-                "Satvik Gupta",
-                new Br(),
-                "MTS at Salesforce - building Salesforce Workspaces, cloud-based development environments, and the platform behind it.",
+                "Member of Technical Staff at Salesforce. I build Salesforce Workspaces, cloud dev environments, and the platform behind them: Kubernetes, AWS, auth.",
                 Span.withAttributes({ class: "cursor" }, "|")
             ])
         ])

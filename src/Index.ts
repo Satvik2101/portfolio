@@ -13,7 +13,8 @@ import PersonSchema from "./components/PersonSchema";
 import TerminalIntro from "./sections/TerminalIntro";
 import HeroSection from "./sections/HeroSection";
 import MotdSection from "./sections/MotdSection";
-import AboutSection from "./sections/AboutSection";
+import HighlightsSection from "./sections/HighlightsSection";
+import ThingsToTry from "./sections/ThingsToTry";
 
 // Import navigation
 import { NavigateTo } from "./components/NavigateTo";
@@ -35,11 +36,10 @@ class Index extends Tag {
                 new ProfileLinks(),
                 new HeroSection(),
                 new MotdSection(),
-                new AboutSection(),
-                new NavigateTo({ href: "https://www.satvikgupta.com/resume.pdf", cliText: "curl satvikgupta.com/resume.pdf -O", plainText: "Download Resume", iconClass: "fa-regular fa-file-lines", target: "_blank" }),
-                new NavigateTo({ href: "./notes", cliText: "ls ~/notes", plainText: "Read my CS notes", iconClass: "fa-solid fa-book", }),
-                new NavigateTo({ href: "./shell", cliText: "ssh satvikgupta.com", plainText: "Explore in a live Linux shell", iconClass: "fa-solid fa-terminal", }),
-                new NavigateTo({ href: "./more", cliText: "./.show-more.sh", plainText: "Cool, show me more!", iconClass: "fa-duotone fa-solid fa-link", }),
+                new HighlightsSection(),
+                new NavigateTo({ href: "./more", cliText: "./.show-more.sh", plainText: "See my work & projects →", iconClass: "fa-solid fa-briefcase" }),
+                new NavigateTo({ href: "./notes", cliText: "ls ~/notes", plainText: "Read my CS notes", iconClass: "fa-solid fa-book" }),
+                new ThingsToTry(),
                 new BuildFooter(),
             ]),
 
