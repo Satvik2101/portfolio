@@ -25,7 +25,8 @@ function readNotes(dir) {
 }
 
 const bullets = (items) => items.map((item) => `- ${item.trim()}`).join("\n");
-const links = (items) => bullets(items.map(({ name, url }) => `${name}: ${url}`));
+// Links to our own pages are relative, but the terminal needs full URLs.
+const links = (items) => bullets(items.map(({ name, url }) => `${name}: ${new URL(url, SITE_URL)}`));
 
 function section(title, body) {
     return body ? `\n## ${title}\n\n${body}\n` : "";

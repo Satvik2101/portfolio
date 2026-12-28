@@ -37,7 +37,7 @@ class Notes extends Tag {
                 new Br(),
                 new Ul(
                     notes.map((note) => new Li(
-                        new SimpleAnchor({ href: `/notes/${note.url}`, linkText: note.name })
+                        new SimpleAnchor({ href: `./notes/${note.url}`, linkText: note.name })
                     ))
                 ),
                 new BuildFooter()

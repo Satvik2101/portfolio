@@ -48,7 +48,7 @@ const ProfileLinksData: ProfileLinkData[] = [
         isProfile: true,
     },
     {
-        href: "https://www.satvikgupta.com/resume.pdf",
+        href: "./resume.pdf",
         shortName: "resume",
         name: "Resume",
     },

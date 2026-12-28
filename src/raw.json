@@ -96,7 +96,7 @@
             "links": [
                 {
                     "name": "List of Articles",
-                    "url": "https://www.satvikgupta.com/assets/coding-ninjas-articles.pdf"
+                    "url": "./assets/coding-ninjas-articles.pdf"
                 }
             ],
             "hue-degree": 185
@@ -147,7 +147,7 @@
             "links": [
                 {
                     "name": "Website",
-                    "url": "https://www.satvikgupta.com"
+                    "url": "./"
                 },
                 {
                     "name": "GitHub",
@@ -159,7 +159,7 @@
                 },
                 {
                     "name": "Playground (Try out Lucid in your browser!)",
-                    "url": "https://www.satvikgupta.com/lucid-playground"
+                    "url": "./lucid-playground"
                 }
             ],
             "points": [
