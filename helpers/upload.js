@@ -105,7 +105,9 @@ async function compareManifests() {
             reusedAssets.push(file);
         } else if (!(file in remote)) {
             upload.new.push(file);
-        } else if (remote[file] !== hash) {
+        } else if (remote[file] !== hash || (DEPLOY_PREFIX && /\.(html|css)$/.test(file))) {
+            // PR pages are always uploaded again: which assets they take from
+            // the main deployment can change even if the page itself doesn't.
             upload.changed.push(file);
         } else {
             keep.push(file);
@@ -210,13 +212,14 @@ async function uploadToS3(compareResults) {
         return;
     }
 
-    // Upload the manifest file
+    // Upload the manifest file, without the assets that weren't uploaded
     try {
-        const manifestStream = fs.createReadStream(LOCAL_MANIFEST_PATH);
+        const manifest = JSON.parse(await readFile(LOCAL_MANIFEST_PATH, "utf-8"));
+        for (const asset of reusedAssets) delete manifest[asset];
         const manifestCommand = new PutObjectCommand({
             Bucket: BUCKET,
             Key: MANIFEST_KEY,
-            Body: manifestStream,
+            Body: JSON.stringify(manifest, null, 2),
             ContentType: "application/json",
             CacheControl: "no-store",
         });
