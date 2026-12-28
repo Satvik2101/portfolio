@@ -24,7 +24,6 @@ class TimeTable extends Tag {
                 stylesheets: [
                     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css",
                     "styles.css",
-                    "styles/navbar_light.css",
                     "styles/time_table_styles.css"
                 ]
             }),
