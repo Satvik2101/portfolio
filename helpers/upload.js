@@ -163,12 +163,12 @@ async function uploadToS3(compareResults) {
 
     for (const file of filesToUpload) {
         const filePath = path.join(LOCAL_ROOT, file);
-        let body = fs.createReadStream(filePath);
+        let body = await readFile(filePath);
 
         // Point references to unchanged assets at their main-deployment objects.
         if (DEPLOY_PREFIX && reusedAssets.length > 0 &&
             /\.(html|css)$/.test(file)) {
-            let content = await readFile(filePath, "utf-8");
+            let content = body.toString("utf-8");
 
             for (const asset of reusedAssets) {
                 const escaped = asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -181,22 +181,29 @@ async function uploadToS3(compareResults) {
             body = content;
         }
 
-        const key = getS3Key(file);
+        const keys = [getS3Key(file)];
+        // CloudFront only serves index for "/" at the root of the site, so
+        // upload a PR's homepage as "PR-<number>/" too.
+        if (DEPLOY_PREFIX && file === "index.html") {
+            keys.push(`${DEPLOY_PREFIX}/`);
+        }
 
-        const putCommand = new PutObjectCommand({
-            Bucket: BUCKET,
-            Key: key,
-            Body: body,
-            ContentType: getContentType(file),
-            CacheControl: getCacheControl(file),
-        });
+        for (const key of keys) {
+            const putCommand = new PutObjectCommand({
+                Bucket: BUCKET,
+                Key: key,
+                Body: body,
+                ContentType: getContentType(file),
+                CacheControl: getCacheControl(file),
+            });
 
-        try {
-            await s3.send(putCommand);
-            console.log(`Uploaded: ${filePath} → ${key}`);
-        } catch (error) {
-            console.error(`Failed to upload ${file}:`, error);
-            failed = true;
+            try {
+                await s3.send(putCommand);
+                console.log(`Uploaded: ${filePath} → ${key}`);
+            } catch (error) {
+                console.error(`Failed to upload ${file}:`, error);
+                failed = true;
+            }
         }
     }
 
