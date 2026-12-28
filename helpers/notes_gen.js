@@ -58,7 +58,7 @@ async function generate() {
         writePage("notes", name, {
             title, body,
             stylesheet: "../styles/notes_style.css",
-            sidebar: { contents, pdfUrl: `/notes/pdfs/${name}.pdf` },
+            sidebar: { contents, pdfUrl: `./pdfs/${name}.pdf` },
         });
     }
 

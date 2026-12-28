@@ -36,7 +36,7 @@ class BookNotes extends Tag {
                 new Br(),
                 new Ul(
                     notes.map((note) => new Li(
-                        new SimpleAnchor({ href: `/book-notes/${note.url}`, linkText: note.name })
+                        new SimpleAnchor({ href: `./book-notes/${note.url}`, linkText: note.name })
                     ))
                 ),
                 new BuildFooter()

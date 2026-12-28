@@ -66,7 +66,7 @@ Contains helper scripts that do various things.
 ### gen.js
 Generates the HTML files from the built JS files, the data files for the playground and live shell, and sitemap.xml, which lists every page and PDF in web/.
 
-To add a page, add it to `pages` in this file. The Google Analytics tag is in `src/components/Analytics.ts`, which `PortfolioHead` includes.
+To add a page, add it to `pages` in this file. Link to our own pages with relative URLs (`./notes`, not `/notes` or the full URL), so that the links also work in PR previews, which are served from `/PR-<number>/`. The Google Analytics tag is in `src/components/Analytics.ts`, which `PortfolioHead` includes.
 
 Some pages show the commit ID and commit time in their footer (`src/components/BuildFooter.ts`). They come from `COMMIT_SHA` and `COMMIT_TIME`, which the Makefile reads from git unless they are already set. Without them, the footer is left out.
 
